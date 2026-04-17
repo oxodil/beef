@@ -1,19 +1,24 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" id="html-root">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lubuski Hereford | Wołowina premium prosto z lubuskich pastwisk</title>
-  <meta name="description" content="Wołowina premium prosto od hodowcy z Trzciela. Bydło rasy Hereford, naturalny chów pastwiskowy. Steki, zestawy mięsne, pastrami i wyroby wołowe. Woj. lubuskie." />
-  <meta name="keywords" content="wołowina premium, Hereford, Trzciel, lubuskie, mięso od hodowcy, steki, paczki wołowe, pastrami, kabanosy wołowe" />
+  <title id="page-title">Lubuski Hereford | Wołowina premium prosto z lubuskich pastwisk</title>
+  <meta id="meta-desc" name="description" content="Wołowina premium prosto od hodowcy z Trzciela. Bydło rasy Hereford, naturalny chów pastwiskowy. Steki, zestawy mięsne, pastrami i wyroby wołowe. Woj. lubuskie." />
   <meta name="author" content="Lubuski Hereford" />
   <meta name="robots" content="index, follow" />
 
-  <meta property="og:title" content="Lubuski Hereford | Wołowina premium prosto z lubuskich pastwisk" />
-  <meta property="og:description" content="Wołowina premium prosto od hodowcy. Bydło rasy Hereford z rodzinnego gospodarstwa w Trzcielu, woj. lubuskie." />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/images/logo.webp" />
-  <meta property="og:locale" content="pl_PL" />
+  <link rel="alternate" hreflang="pl"        href="?lang=pl" />
+  <link rel="alternate" hreflang="en"        href="?lang=en" />
+  <link rel="alternate" hreflang="de"        href="?lang=de" />
+  <link rel="alternate" hreflang="uk"        href="?lang=uk" />
+  <link rel="alternate" hreflang="x-default" href="./" />
+
+  <meta id="og-title" property="og:title" content="Lubuski Hereford | Wołowina premium prosto z lubuskich pastwisk" />
+  <meta id="og-desc"  property="og:description" content="Wołowina premium prosto od hodowcy. Bydło rasy Hereford z rodzinnego gospodarstwa w Trzcielu, woj. lubuskie." />
+  <meta property="og:type"   content="website" />
+  <meta property="og:image"  content="assets/images/logo.webp" />
+  <meta id="og-locale" property="og:locale" content="pl_PL" />
 
   <script type="application/ld+json">
   {
@@ -21,12 +26,7 @@
     "@type": "FoodEstablishment",
     "name": "Lubuski Hereford",
     "description": "Rodzinne gospodarstwo hodowlane w Trzcielu. Wołowina premium rasy Hereford prosto od hodowcy.",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Trzciel",
-      "addressRegion": "lubuskie",
-      "addressCountry": "PL"
-    },
+    "address": { "@type": "PostalAddress", "addressLocality": "Trzciel", "addressRegion": "lubuskie", "addressCountry": "PL" },
     "image": "assets/images/logo.webp"
   }
   </script>
@@ -37,7 +37,6 @@
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
       --green:       #1a4a2e;
       --green-mid:   #2d6e47;
@@ -57,296 +56,92 @@
       --radius-lg:   16px;
       --ease:        .3s ease;
     }
-
     html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      color: var(--text);
-      background: var(--cream);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    /* ── Typography ── */
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--cream); line-height: 1.6; overflow-x: hidden; }
     h1,h2,h3,h4 { font-family: 'Playfair Display', serif; line-height: 1.2; }
     h1 { font-size: clamp(2.2rem, 5.5vw, 4.2rem); }
     h2 { font-size: clamp(1.75rem, 3.5vw, 2.6rem); }
     h3 { font-size: clamp(1.1rem, 2vw, 1.4rem); }
-
-    .label {
-      display: block;
-      font-size: .72rem;
-      font-weight: 600;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      color: var(--copper);
-      margin-bottom: .7rem;
-    }
-
+    .label { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--copper); margin-bottom: .7rem; }
     .section-title { color: var(--green); margin-bottom: 1.25rem; }
     .section-desc  { color: var(--text-mid); font-size: 1rem; line-height: 1.8; max-width: 580px; }
-
-    /* ── Layout ── */
     .container { max-width: 1160px; margin: 0 auto; padding: 0 1.5rem; }
     section    { padding: 5.5rem 0; }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .875rem 2rem; border-radius: var(--radius); font-family: 'Inter', sans-serif; font-size: .9rem; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: all var(--ease); letter-spacing: .02em; }
+    .btn-primary { background: var(--copper); color: #fff; box-shadow: 0 4px 20px rgba(184,115,51,.4); }
+    .btn-primary:hover { background: #9e6228; transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.6); }
+    .btn-outline:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+    .btn-green { background: var(--green); color: #fff; box-shadow: var(--shadow-sm); }
+    .btn-green:hover { background: var(--green-mid); transform: translateY(-2px); }
 
-    /* ── Buttons ── */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      padding: .875rem 2rem;
-      border-radius: var(--radius);
-      font-family: 'Inter', sans-serif;
-      font-size: .9rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: all var(--ease);
-      letter-spacing: .02em;
-    }
-    .btn-primary  { background: var(--copper); color: #fff; box-shadow: 0 4px 20px rgba(184,115,51,.4); }
-    .btn-primary:hover  { background: #9e6228; transform: translateY(-2px); box-shadow: 0 6px 28px rgba(184,115,51,.5); }
-    .btn-outline  { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.6); }
-    .btn-outline:hover  { background: rgba(255,255,255,.12); border-color: #fff; }
-    .btn-green    { background: var(--green); color: #fff; box-shadow: var(--shadow-sm); }
-    .btn-green:hover    { background: var(--green-mid); transform: translateY(-2px); }
-
-    /* ══════════════════════════════════════
-       NAV
-    ══════════════════════════════════════ */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      padding: 1.1rem 0;
-      transition: background var(--ease), box-shadow var(--ease), padding var(--ease);
-    }
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1.1rem 0; transition: background var(--ease), box-shadow var(--ease), padding var(--ease); }
     nav.scrolled { background: var(--green); box-shadow: var(--shadow-md); padding: .7rem 0; }
-    .nav-inner   { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
     .nav-logo img { height: 54px; width: auto; border-radius: 50%; transition: height var(--ease); }
     nav.scrolled .nav-logo img { height: 42px; }
-    .nav-links   { display: flex; align-items: center; gap: .15rem; list-style: none; }
-    .nav-links a {
-      color: #fff;
-      text-decoration: none;
-      font-size: .85rem;
-      font-weight: 500;
-      padding: .45rem .85rem;
-      border-radius: 5px;
-      transition: background var(--ease);
-      white-space: nowrap;
-    }
+    .nav-links { display: flex; align-items: center; gap: .15rem; list-style: none; }
+    .nav-links a { color: #fff; text-decoration: none; font-size: .85rem; font-weight: 500; padding: .45rem .85rem; border-radius: 5px; transition: background var(--ease); white-space: nowrap; }
     .nav-links a:hover { background: rgba(255,255,255,.15); }
     .nav-cta { background: var(--copper) !important; }
     .nav-cta:hover { background: #9e6228 !important; }
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: .4rem;
-      z-index: 1010;
-    }
+    .lang-switcher { display: flex; gap: .2rem; align-items: center; flex-shrink: 0; }
+    .lang-btn { background: none; border: 1px solid rgba(255,255,255,.28); color: rgba(255,255,255,.7); font-size: .68rem; font-weight: 600; letter-spacing: .05em; padding: .22rem .42rem; border-radius: 3px; cursor: pointer; transition: all var(--ease); font-family: 'Inter', sans-serif; }
+    .lang-btn:hover, .lang-btn.active { background: rgba(255,255,255,.18); color: #fff; border-color: rgba(255,255,255,.55); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: .4rem; z-index: 1010; }
     .hamburger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: var(--ease); }
     .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .hamburger.open span:nth-child(2) { opacity: 0; }
     .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    /* ══════════════════════════════════════
-       HERO
-    ══════════════════════════════════════ */
-    #home {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 0;
-      overflow: hidden;
-    }
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('assets/images/hero-pastwisko.webp');
-      background-size: cover;
-      background-position: center 45%;
-    }
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(8,26,15,.52) 0%,
-        rgba(8,26,15,.38) 45%,
-        rgba(8,26,15,.72) 100%
-      );
-    }
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      color: #fff;
-      padding: 8rem 1.5rem 5rem;
-      max-width: 820px;
-    }
-    .hero-logo {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      margin: 0 auto 2.25rem;
-      display: block;
-      box-shadow: 0 8px 44px rgba(0,0,0,.45);
-      border: 3px solid rgba(255,255,255,.2);
-    }
-    .hero-eyebrow {
-      font-size: .72rem;
-      font-weight: 600;
-      letter-spacing: .28em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,.7);
-      margin-bottom: .9rem;
-    }
+    /* HERO */
+    #home { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background-image: url('assets/images/hero-pastwisko.webp'); background-size: cover; background-position: center 45%; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(8,26,15,.52) 0%, rgba(8,26,15,.38) 45%, rgba(8,26,15,.72) 100%); }
+    .hero-content { position: relative; z-index: 2; color: #fff; padding: 8rem 1.5rem 5rem; max-width: 820px; }
+    .hero-logo { width: 150px; height: 150px; border-radius: 50%; margin: 0 auto 2.25rem; display: block; box-shadow: 0 8px 44px rgba(0,0,0,.45); border: 3px solid rgba(255,255,255,.2); }
+    .hero-eyebrow { font-size: .72rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: rgba(255,255,255,.7); margin-bottom: .9rem; }
     .hero-title { color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,.35); margin-bottom: 1.5rem; }
-    .hero-sub   {
-      font-size: 1.1rem;
-      color: rgba(255,255,255,.87);
-      margin: 0 auto 2.75rem;
-      max-width: 540px;
-      line-height: 1.75;
-    }
-    .hero-btns  { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-    .hero-scroll {
-      position: absolute;
-      bottom: 2.25rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: .45rem;
-      color: rgba(255,255,255,.55);
-      font-size: .68rem;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      text-decoration: none;
-    }
-    .scroll-chevron {
-      width: 20px;
-      height: 20px;
-      border-right: 2px solid rgba(255,255,255,.55);
-      border-bottom: 2px solid rgba(255,255,255,.55);
-      transform: rotate(45deg);
-      animation: bounce 2.2s ease-in-out infinite;
-    }
-    @keyframes bounce {
-      0%,100% { transform: rotate(45deg) translateY(0);  opacity: .55; }
-      50%      { transform: rotate(45deg) translateY(6px); opacity: 1;   }
-    }
+    .hero-sub { font-size: 1.1rem; color: rgba(255,255,255,.87); margin: 0 auto 2.75rem; max-width: 540px; line-height: 1.75; }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .hero-scroll { position: absolute; bottom: 2.25rem; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: .45rem; color: rgba(255,255,255,.55); font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; }
+    .scroll-chevron { width: 20px; height: 20px; border-right: 2px solid rgba(255,255,255,.55); border-bottom: 2px solid rgba(255,255,255,.55); transform: rotate(45deg); animation: bounce 2.2s ease-in-out infinite; }
+    @keyframes bounce { 0%,100%{transform:rotate(45deg) translateY(0);opacity:.55}50%{transform:rotate(45deg) translateY(6px);opacity:1} }
 
-    /* ══════════════════════════════════════
-       DLACZEGO MY
-    ══════════════════════════════════════ */
-    #dlaczego {
-      background: #fff;
-      padding: 5rem 0;
-    }
+    /* DLACZEGO */
+    #dlaczego { background: #fff; padding: 5rem 0; }
     .dlaczego-head { text-align: center; margin-bottom: 3.5rem; }
     .dlaczego-head .section-desc { margin: 0 auto; }
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 1.75rem;
-    }
-    .pillar {
-      text-align: center;
-      padding: 2.5rem 1.75rem;
-      border-radius: var(--radius-lg);
-      background: var(--cream);
-      transition: transform var(--ease), box-shadow var(--ease);
-    }
+    .pillars { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.75rem; }
+    .pillar { text-align: center; padding: 2.5rem 1.75rem; border-radius: var(--radius-lg); background: var(--cream); transition: transform var(--ease), box-shadow var(--ease); }
     .pillar:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
-    .pillar-icon {
-      width: 68px;
-      height: 68px;
-      background: var(--green);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1.4rem;
-    }
+    .pillar-icon { width: 68px; height: 68px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.4rem; }
     .pillar-icon svg { width: 32px; height: 32px; stroke: #fff; fill: none; stroke-width: 1.6; }
-    .pillar h3    { color: var(--green); margin-bottom: .7rem; }
-    .pillar p     { color: var(--text-mid); font-size: .93rem; line-height: 1.72; }
+    .pillar h3 { color: var(--green); margin-bottom: .7rem; }
+    .pillar p  { color: var(--text-mid); font-size: .93rem; line-height: 1.72; }
 
-    /* ══════════════════════════════════════
-       BESTSELLERY
-    ══════════════════════════════════════ */
+    /* BESTSELLERY */
     #bestsellery { background: var(--cream); }
-    .besty-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3.5rem;
-      align-items: center;
-    }
+    .besty-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
     .besty-img { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); }
     .besty-img img { width: 100%; height: 520px; object-fit: cover; display: block; transition: transform .65s ease; }
     .besty-img:hover img { transform: scale(1.04); }
     .paczki { display: flex; flex-direction: column; gap: 1.1rem; margin: 1.8rem 0 1.5rem; }
-    .paczka {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.4rem 1.75rem;
-      border-radius: var(--radius);
-      border: 2px solid var(--cream-dark);
-      background: #fff;
-      gap: 1.5rem;
-      transition: border-color var(--ease), box-shadow var(--ease);
-    }
+    .paczka { display: flex; align-items: center; justify-content: space-between; padding: 1.4rem 1.75rem; border-radius: var(--radius); border: 2px solid var(--cream-dark); background: #fff; gap: 1.5rem; transition: border-color var(--ease), box-shadow var(--ease); }
     .paczka:hover { border-color: var(--green-mid); box-shadow: var(--shadow-sm); }
-    .paczka.featured {
-      border-color: var(--copper);
-      background: linear-gradient(135deg,#fffbf5,#fff8ee);
-    }
-    .paczka-badge {
-      display: inline-block;
-      background: var(--copper);
-      color: #fff;
-      font-size: .62rem;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      padding: .18rem .55rem;
-      border-radius: 3px;
-      margin-bottom: .35rem;
-    }
+    .paczka.featured { border-color: var(--copper); background: linear-gradient(135deg,#fffbf5,#fff8ee); }
+    .paczka-badge { display: inline-block; background: var(--copper); color: #fff; font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: .18rem .55rem; border-radius: 3px; margin-bottom: .35rem; }
     .paczka-name { font-family: 'Playfair Display',serif; font-size: 1.25rem; color: var(--green); margin-bottom: .2rem; }
     .paczka-desc { font-size: .78rem; color: var(--text-light); }
     .paczka-right { text-align: right; flex-shrink: 0; }
     .paczka-price { font-family: 'Playfair Display',serif; font-size: 1.9rem; font-weight: 700; color: var(--green); line-height: 1; }
     .paczka-price em { font-style: normal; font-size: 1rem; font-family: 'Inter',sans-serif; }
     .paczka-ship { font-size: .74rem; color: var(--text-light); margin-top: .25rem; }
-    .paczka-note {
-      background: #fff;
-      border: 1px solid var(--cream-dark);
-      border-radius: var(--radius);
-      padding: .9rem 1.1rem;
-      font-size: .85rem;
-      color: var(--text-mid);
-      line-height: 1.75;
-    }
+    .paczka-note { background: #fff; border: 1px solid var(--cream-dark); border-radius: var(--radius); padding: .9rem 1.1rem; font-size: .85rem; color: var(--text-mid); line-height: 1.75; }
     .paczka-note strong { color: var(--green); display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .35rem; }
 
-    /* ══════════════════════════════════════
-       O NAS
-    ══════════════════════════════════════ */
+    /* O NAS */
     #o-nas { background: var(--green); color: #fff; }
     .onas-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
     .onas-img { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); }
@@ -354,56 +149,18 @@
     .onas-content .label  { color: rgba(255,255,255,.6); }
     .onas-content .section-title { color: #fff; }
     .onas-content p { color: rgba(255,255,255,.82); line-height: 1.82; margin-bottom: 1.1rem; font-size: .95rem; }
-    .facts {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: .9rem;
-      margin-top: 1.75rem;
-    }
-    .fact {
-      background: rgba(255,255,255,.1);
-      border: 1px solid rgba(255,255,255,.15);
-      border-radius: var(--radius);
-      padding: 1rem 1.15rem;
-    }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-top: 1.75rem; }
+    .fact { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); border-radius: var(--radius); padding: 1rem 1.15rem; }
     .fact-title { font-weight: 600; font-size: .85rem; color: #fff; margin-bottom: .28rem; }
     .fact-desc  { font-size: .78rem; color: rgba(255,255,255,.64); line-height: 1.6; }
 
-    /* ══════════════════════════════════════
-       OFERTA & CENNIK
-    ══════════════════════════════════════ */
+    /* OFERTA */
     #oferta { background: #fff; }
     .oferta-head { text-align: center; margin-bottom: 2.5rem; }
     .oferta-head .section-desc { margin: 0 auto; }
-    .oferta-hero {
-      width: 100%;
-      height: 300px;
-      object-fit: cover;
-      object-position: center 60%;
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-      margin-bottom: 3rem;
-      display: block;
-    }
-    .tabs {
-      display: flex;
-      gap: .5rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 2.25rem;
-    }
-    .tab-btn {
-      padding: .55rem 1.2rem;
-      border-radius: 100px;
-      border: 2px solid var(--cream-dark);
-      background: transparent;
-      color: var(--text-mid);
-      font-family: 'Inter',sans-serif;
-      font-size: .85rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all var(--ease);
-    }
+    .oferta-hero { width: 100%; height: 300px; object-fit: cover; object-position: center 60%; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); margin-bottom: 3rem; display: block; }
+    .tabs { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.25rem; }
+    .tab-btn { padding: .55rem 1.2rem; border-radius: 100px; border: 2px solid var(--cream-dark); background: transparent; color: var(--text-mid); font-family: 'Inter',sans-serif; font-size: .85rem; font-weight: 500; cursor: pointer; transition: all var(--ease); }
     .tab-btn:hover  { border-color: var(--green); color: var(--green); }
     .tab-btn.active { background: var(--green); border-color: var(--green); color: #fff; }
     .tab-panel      { display: none; }
@@ -415,188 +172,68 @@
     .price-table td { padding: .85rem 1rem; font-size: .9rem; color: var(--text); }
     .price-table td:last-child { text-align: right; font-weight: 600; color: var(--copper); font-size: .95rem; white-space: nowrap; }
     .price-note { font-size: .75rem; color: var(--text-light); display: block; margin-top: .12rem; }
-    .price-category-title {
-      font-family: 'Inter',sans-serif;
-      font-size: .72rem;
-      font-weight: 600;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--text-light);
-      padding: .6rem 1rem;
-      background: var(--cream);
-      border-radius: var(--radius);
-      margin-bottom: .25rem;
-    }
 
-    /* ══════════════════════════════════════
-       JAK ZAMAWIAĆ
-    ══════════════════════════════════════ */
+    /* DOSTAWA */
     #dostawa { background: var(--cream); }
     .dostawa-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
     .steps { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 1.75rem; }
     .step  { display: flex; gap: 1.15rem; align-items: flex-start; }
-    .step-num {
-      flex-shrink: 0;
-      width: 42px;
-      height: 42px;
-      background: var(--green);
-      color: #fff;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Playfair Display',serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
+    .step-num { flex-shrink: 0; width: 42px; height: 42px; background: var(--green); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display',serif; font-size: 1.05rem; font-weight: 700; }
     .step h4 { font-family: 'Inter',sans-serif; font-weight: 600; font-size: .95rem; color: var(--green); margin-bottom: .28rem; }
     .step p  { font-size: .875rem; color: var(--text-mid); line-height: 1.65; }
-    .ship-card {
-      background: #fff;
-      border-radius: var(--radius-lg);
-      padding: 2.25rem;
-      box-shadow: var(--shadow-sm);
-    }
+    .ship-card { background: #fff; border-radius: var(--radius-lg); padding: 2.25rem; box-shadow: var(--shadow-sm); }
     .ship-card h3 { color: var(--green); margin-bottom: 1.5rem; }
     .ship-options { display: flex; flex-direction: column; gap: .9rem; }
-    .ship-opt {
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-      padding: 1rem;
-      border-radius: var(--radius);
-      border: 1px solid var(--cream-dark);
-    }
-    .ship-icon {
-      flex-shrink: 0;
-      width: 40px;
-      height: 40px;
-      background: var(--cream);
-      border-radius: var(--radius);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .ship-opt { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem; border-radius: var(--radius); border: 1px solid var(--cream-dark); }
+    .ship-icon { flex-shrink: 0; width: 40px; height: 40px; background: var(--cream); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; }
     .ship-icon svg { width: 20px; height: 20px; stroke: var(--green); fill: none; stroke-width: 1.5; }
     .ship-title { font-weight: 600; font-size: .875rem; color: var(--text); margin-bottom: .22rem; }
     .ship-desc  { font-size: .8rem; color: var(--text-mid); line-height: 1.6; }
 
-    /* ══════════════════════════════════════
-       GALERIA
-    ══════════════════════════════════════ */
+    /* GALERIA */
     #galeria { background: var(--wood); padding: 5rem 0; }
     .galeria-head { text-align: center; margin-bottom: 2.75rem; }
     .galeria-head .section-title { color: #fff; }
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(4,1fr);
-      grid-template-rows: 1fr 1fr;
-      gap: .65rem;
-    }
+    .gallery { display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: 1fr 1fr; gap: .65rem; }
     .gallery-item { overflow: hidden; border-radius: var(--radius); }
     .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
-    .gallery-item img {
-      width: 100%;
-      height: 100%;
-      min-height: 190px;
-      object-fit: cover;
-      display: block;
-      transition: transform .65s ease;
-    }
+    .gallery-item img { width: 100%; height: 100%; min-height: 190px; object-fit: cover; display: block; transition: transform .65s ease; }
     .gallery-item:first-child img { min-height: 400px; }
     .gallery-item:hover img { transform: scale(1.06); }
 
-    /* ══════════════════════════════════════
-       KONTAKT
-    ══════════════════════════════════════ */
+    /* KONTAKT */
     #kontakt { background: var(--cream); }
     .kontakt-inner { display: grid; grid-template-columns: 1fr 1.45fr; gap: 4rem; align-items: start; }
     .k-detail { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.4rem; }
-    .k-icon {
-      flex-shrink: 0;
-      width: 44px;
-      height: 44px;
-      background: var(--green);
-      border-radius: var(--radius);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .k-icon { flex-shrink: 0; width: 44px; height: 44px; background: var(--green); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; }
     .k-icon svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 1.5; }
     .k-label { font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-light); margin-bottom: .2rem; }
     .k-value { font-size: .975rem; color: var(--text); }
     .k-value a { color: var(--green); text-decoration: none; }
     .k-value a:hover { text-decoration: underline; }
     .social-row { display: flex; gap: .65rem; margin-top: 1.5rem; flex-wrap: wrap; }
-    .social-btn {
-      display: flex;
-      align-items: center;
-      gap: .45rem;
-      padding: .55rem 1.05rem;
-      border-radius: 100px;
-      background: #fff;
-      color: var(--text);
-      text-decoration: none;
-      font-size: .82rem;
-      font-weight: 500;
-      border: 1px solid var(--cream-dark);
-      transition: all var(--ease);
-    }
+    .social-btn { display: flex; align-items: center; gap: .45rem; padding: .55rem 1.05rem; border-radius: 100px; background: #fff; color: var(--text); text-decoration: none; font-size: .82rem; font-weight: 500; border: 1px solid var(--cream-dark); transition: all var(--ease); }
     .social-btn:hover { background: var(--green); color: #fff; border-color: var(--green); }
-    .social-btn svg  { width: 17px; height: 17px; fill: currentColor; flex-shrink: 0; }
+    .social-btn svg { width: 17px; height: 17px; fill: currentColor; flex-shrink: 0; }
     .map-wrap { border-radius: var(--radius); overflow: hidden; margin-top: 1.4rem; box-shadow: var(--shadow-sm); }
-    .contact-form {
-      background: #fff;
-      border-radius: var(--radius-lg);
-      padding: 2.5rem;
-      box-shadow: var(--shadow-sm);
-    }
+    .contact-form { background: #fff; border-radius: var(--radius-lg); padding: 2.5rem; box-shadow: var(--shadow-sm); }
     .contact-form h3 { color: var(--green); margin-bottom: .4rem; }
     .form-sub { color: var(--text-mid); font-size: .88rem; margin-bottom: 1.75rem; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .form-group { margin-bottom: 1.15rem; }
     label { display: block; font-size: .75rem; font-weight: 600; color: var(--text-mid); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .38rem; }
-    input,textarea,select {
-      width: 100%;
-      padding: .72rem 1rem;
-      border: 1.5px solid var(--cream-dark);
-      border-radius: var(--radius);
-      font-family: 'Inter',sans-serif;
-      font-size: .9rem;
-      color: var(--text);
-      background: var(--cream);
-      transition: border-color var(--ease), background var(--ease);
-      outline: none;
-      -webkit-appearance: none;
-    }
+    input,textarea,select { width: 100%; padding: .72rem 1rem; border: 1.5px solid var(--cream-dark); border-radius: var(--radius); font-family: 'Inter',sans-serif; font-size: .9rem; color: var(--text); background: var(--cream); transition: border-color var(--ease), background var(--ease); outline: none; -webkit-appearance: none; }
     input:focus,textarea:focus,select:focus { border-color: var(--green); background: #fff; }
     textarea { min-height: 115px; resize: vertical; }
     .form-success { display: none; text-align: center; padding: 1.5rem 0; }
-    .success-check {
-      width: 60px; height: 60px;
-      background: var(--green);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1rem;
-    }
+    .success-check { width: 60px; height: 60px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
     .success-check svg { width: 28px; height: 28px; stroke: #fff; fill: none; stroke-width: 2.5; }
     .form-success h4 { color: var(--green); margin-bottom: .4rem; }
     .form-success p  { color: var(--text-mid); font-size: .9rem; }
 
-    /* ══════════════════════════════════════
-       FOOTER
-    ══════════════════════════════════════ */
+    /* FOOTER */
     footer { background: var(--wood); color: rgba(255,255,255,.68); padding: 3.5rem 0 2rem; }
-    .footer-inner {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr 1fr;
-      gap: 3rem;
-      padding-bottom: 2.5rem;
-      border-bottom: 1px solid rgba(255,255,255,.1);
-      margin-bottom: 1.75rem;
-    }
+    .footer-inner { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 3rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,.1); margin-bottom: 1.75rem; }
     .footer-brand img { height: 80px; border-radius: 50%; margin-bottom: 1rem; display: block; }
     .footer-brand p { font-size: .85rem; line-height: 1.75; max-width: 270px; }
     .footer-col h4 { font-family: 'Inter',sans-serif; font-weight: 600; font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: #fff; margin-bottom: .9rem; }
@@ -607,663 +244,646 @@
     .footer-col p { font-size: .85rem; line-height: 1.8; }
     .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; font-size: .78rem; }
 
-    /* ══════════════════════════════════════
-       REVEAL ANIMATION
-    ══════════════════════════════════════ */
+    /* REVEAL */
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity .75s ease, transform .75s ease; }
     .reveal.visible { opacity: 1; transform: none; }
     .reveal-delay-1 { transition-delay: .1s; }
     .reveal-delay-2 { transition-delay: .2s; }
     .reveal-delay-3 { transition-delay: .3s; }
 
-    /* ══════════════════════════════════════
-       RESPONSIVE
-    ══════════════════════════════════════ */
+    /* RESPONSIVE */
     @media (max-width: 1024px) {
-      .besty-inner,
-      .onas-inner,
-      .kontakt-inner   { grid-template-columns: 1fr; gap: 2.5rem; }
-      .besty-img img,
-      .onas-img img    { height: 380px; }
-      .dostawa-inner   { grid-template-columns: 1fr; gap: 2.25rem; }
-      .gallery         { grid-template-columns: 1fr 1fr; }
+      .besty-inner, .onas-inner, .kontakt-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .besty-img img, .onas-img img { height: 380px; }
+      .dostawa-inner { grid-template-columns: 1fr; gap: 2.25rem; }
+      .gallery { grid-template-columns: 1fr 1fr; }
       .gallery-item:first-child { grid-column: 1/-1; }
-      .footer-inner    { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
     }
-
     @media (max-width: 768px) {
       section { padding: 3.75rem 0; }
       .pillars { grid-template-columns: 1fr; gap: 1rem; }
-      .facts   { grid-template-columns: 1fr; }
+      .facts { grid-template-columns: 1fr; }
       .form-row { grid-template-columns: 1fr; }
       .footer-inner { grid-template-columns: 1fr; gap: 1.75rem; }
       .footer-bottom { flex-direction: column; text-align: center; }
-      .nav-links {
-        display: none;
-        flex-direction: column;
-        position: fixed;
-        top: 0; right: 0; bottom: 0;
-        width: min(82vw, 300px);
-        background: var(--green);
-        padding: 5.5rem 1.75rem 2rem;
-        box-shadow: var(--shadow-lg);
-        overflow-y: auto;
-        z-index: 1005;
-      }
+      .nav-links { display: none; flex-direction: column; position: fixed; top: 0; right: 0; bottom: 0; width: min(82vw, 300px); background: var(--green); padding: 5.5rem 1.75rem 2rem; box-shadow: var(--shadow-lg); overflow-y: auto; z-index: 1005; }
       .nav-links.open { display: flex; }
       .nav-links a { padding: .8rem 1rem; font-size: .95rem; border-radius: var(--radius); }
       .hamburger { display: flex; }
       .hero-logo { width: 115px; height: 115px; }
       .oferta-hero { height: 200px; }
       .besty-img img { height: 280px; }
+      .lang-switcher { gap: .15rem; }
+      .lang-btn { padding: .2rem .35rem; font-size: .62rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ══ NAV ══ -->
+  <!-- NAV -->
   <nav id="main-nav">
     <div class="container nav-inner">
       <a href="#home" class="nav-logo">
         <img src="assets/images/logo.webp" alt="Lubuski Hereford" />
       </a>
       <ul class="nav-links" id="nav-links">
-        <li><a href="#dlaczego">Dlaczego my</a></li>
-        <li><a href="#bestsellery">Zestawy</a></li>
-        <li><a href="#o-nas">O nas</a></li>
-        <li><a href="#oferta">Oferta</a></li>
-        <li><a href="#galeria">Galeria</a></li>
-        <li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
+        <li><a href="#dlaczego"    data-i18n="nav-why">Dlaczego my</a></li>
+        <li><a href="#bestsellery" data-i18n="nav-sets">Zestawy</a></li>
+        <li><a href="#o-nas"       data-i18n="nav-about">O nas</a></li>
+        <li><a href="#oferta"      data-i18n="nav-offer">Oferta</a></li>
+        <li><a href="#galeria"     data-i18n="nav-gallery">Galeria</a></li>
+        <li><a href="#kontakt" class="nav-cta" data-i18n="nav-contact">Kontakt</a></li>
       </ul>
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="pl">PL</button>
+        <button class="lang-btn"        data-lang="en">EN</button>
+        <button class="lang-btn"        data-lang="de">DE</button>
+        <button class="lang-btn"        data-lang="uk">UA</button>
+      </div>
       <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
 
-  <!-- ══ HERO ══ -->
+  <!-- HERO -->
   <section id="home">
     <div class="hero-bg"></div>
     <div class="hero-overlay"></div>
     <div class="hero-content">
       <img src="assets/images/logo.webp" alt="Lubuski Hereford logo" class="hero-logo" />
-      <p class="hero-eyebrow">Trzciel &nbsp;·&nbsp; Woj. lubuskie</p>
-      <h1 class="hero-title">Wołowina premium<br />prosto z lubuskich pastwisk</h1>
-      <p class="hero-sub">
-        Rodzinne gospodarstwo hodowlane. Bydło rasy Hereford wychowane na zielonych łąkach
-        Trzciela – od hodowcy prosto na Twój stół.
-      </p>
+      <p class="hero-eyebrow" data-i18n="hero-location">Trzciel &nbsp;·&nbsp; Woj. lubuskie</p>
+      <h1 class="hero-title" data-i18n-html="hero-title">Wołowina premium<br />prosto z lubuskich pastwisk</h1>
+      <p class="hero-sub" data-i18n="hero-sub">Rodzinne gospodarstwo hodowlane. Bydło rasy Hereford wychowane na zielonych łąkach Trzciela – od hodowcy prosto na Twój stół.</p>
       <div class="hero-btns">
-        <a href="#oferta" class="btn btn-primary">Sprawdź pełną ofertę</a>
-        <a href="#bestsellery" class="btn btn-outline">Nasze zestawy</a>
+        <a href="#oferta"      class="btn btn-primary" data-i18n="hero-btn1">Sprawdź pełną ofertę</a>
+        <a href="#bestsellery" class="btn btn-outline"  data-i18n="hero-btn2">Nasze zestawy</a>
       </div>
     </div>
     <a href="#dlaczego" class="hero-scroll" aria-label="Przewiń w dół">
-      <span>Odkryj</span>
+      <span data-i18n="hero-scroll">Odkryj</span>
       <div class="scroll-chevron"></div>
     </a>
   </section>
 
-  <!-- ══ DLACZEGO MY ══ -->
+  <!-- DLACZEGO MY -->
   <section id="dlaczego">
     <div class="container">
       <div class="dlaczego-head reveal">
-        <span class="label">Nasza filozofia</span>
-        <h2 class="section-title">Dlaczego Lubuski Hereford?</h2>
-        <p class="section-desc">Trzy filary, które wyróżniają nas na tle innych dostawców wołowiny w Polsce.</p>
+        <span class="label"        data-i18n="why-label">Nasza filozofia</span>
+        <h2 class="section-title"  data-i18n="why-title">Dlaczego Lubuski Hereford?</h2>
+        <p class="section-desc"    data-i18n="why-desc">Trzy filary, które wyróżniają nas na tle innych dostawców wołowiny w Polsce.</p>
       </div>
       <div class="pillars">
         <div class="pillar reveal reveal-delay-1">
-          <div class="pillar-icon">
-            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          </div>
-          <h3>Rodzinna pasja</h3>
-          <p>Hodowla prowadzona z pokolenia na pokolenie. Każde zwierzę otoczone jest troską i opieką, bo wiemy, że to właśnie ona przekłada się na jakość mięsa.</p>
+          <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <h3 data-i18n="why-p1-title">Rodzinna pasja</h3>
+          <p  data-i18n="why-p1-desc">Hodowla prowadzona z pokolenia na pokolenie. Każde zwierzę otoczone jest troską i opieką, bo wiemy, że to właśnie ona przekłada się na jakość mięsa.</p>
         </div>
         <div class="pillar reveal reveal-delay-2">
-          <div class="pillar-icon">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8 14l-4 7h16l-4-7"/></svg>
-          </div>
-          <h3>Rasa Hereford</h3>
-          <p>Hereford to jedna z najcenniejszych ras mięsnych świata. Znana z wyjątkowej marmurkowatości, intensywnego smaku i spokojnego charakteru.</p>
+          <div class="pillar-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8 14l-4 7h16l-4-7"/></svg></div>
+          <h3 data-i18n="why-p2-title">Rasa Hereford</h3>
+          <p  data-i18n="why-p2-desc">Hereford to jedna z najcenniejszych ras mięsnych świata. Znana z wyjątkowej marmurkowatości, intensywnego smaku i spokojnego charakteru.</p>
         </div>
         <div class="pillar reveal reveal-delay-3">
-          <div class="pillar-icon">
-            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 6c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/><path d="M3.34 16c1.07-2.33 3.4-4 6.66-4h4c3.26 0 5.59 1.67 6.66 4"/></svg>
-          </div>
-          <h3>Naturalny chów</h3>
-          <p>Przez cały sezon zwierzęta pasą się na łąkach Trzciela. Bez sztucznych przyspieszaczy wzrostu – tylko natura, trawa i czyste powietrze.</p>
+          <div class="pillar-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+          <h3 data-i18n="why-p3-title">Naturalny chów</h3>
+          <p  data-i18n="why-p3-desc">Przez cały sezon zwierzęta pasą się na łąkach Trzciela. Bez sztucznych przyspieszaczy wzrostu – tylko natura, trawa i czyste powietrze.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ══ BESTSELLERY ══ -->
+  <!-- BESTSELLERY -->
   <section id="bestsellery">
     <div class="container">
       <div class="besty-inner">
         <div class="besty-img reveal">
-          <img src="assets/images/paczka-miesna.webp"
-               alt="Paczka 10 kg – zestaw mięsny Lubuski Hereford" />
+          <img src="assets/images/paczka-miesna.webp" alt="Paczka mięsna Lubuski Hereford" />
         </div>
         <div class="reveal reveal-delay-1">
-          <span class="label">Najpopularniejsze</span>
-          <h2 class="section-title">Zestawy mięsne</h2>
-          <p class="section-desc">
-            Wygodne paczki to najprostszy sposób na zakup różnorodnego przekroju całego zwierzęcia.
-            Idealne dla rodziny i miłośników dobrej kuchni.
-          </p>
-
+          <span class="label"       data-i18n="sets-label">Najpopularniejsze</span>
+          <h2 class="section-title" data-i18n="sets-title">Zestawy mięsne</h2>
+          <p class="section-desc"   data-i18n="sets-desc">Wygodne paczki to najprostszy sposób na zakup różnorodnego przekroju całego zwierzęcia. Idealne dla rodziny i miłośników dobrej kuchni.</p>
           <div class="paczki">
             <div class="paczka">
               <div>
-                <p class="paczka-name">Paczka 5 kg</p>
-                <p class="paczka-desc">Idealna dla 2–3 osób</p>
+                <p class="paczka-name" data-i18n="set5-name">Paczka 5 kg</p>
+                <p class="paczka-desc" data-i18n="set5-for">Idealna dla 2–3 osób</p>
               </div>
               <div class="paczka-right">
                 <p class="paczka-price">200 <em>zł</em></p>
-                <p class="paczka-ship">+ 30 zł wysyłka</p>
+                <p class="paczka-ship" data-i18n="set5-ship">+ 30 zł wysyłka</p>
               </div>
             </div>
             <div class="paczka featured">
               <div>
-                <span class="paczka-badge">Bestseller</span>
-                <p class="paczka-name">Paczka 10 kg</p>
-                <p class="paczka-desc">Idealna dla rodziny</p>
+                <span class="paczka-badge" data-i18n="set-badge">Bestseller</span>
+                <p class="paczka-name" data-i18n="set10-name">Paczka 10 kg</p>
+                <p class="paczka-desc" data-i18n="set10-for">Idealna dla rodziny</p>
               </div>
               <div class="paczka-right">
                 <p class="paczka-price">380 <em>zł</em></p>
-                <p class="paczka-ship">+ 40 zł wysyłka</p>
+                <p class="paczka-ship" data-i18n="set10-ship">+ 40 zł wysyłka</p>
               </div>
             </div>
           </div>
-
           <div class="paczka-note">
-            <strong>Co zawiera paczka?</strong>
-            Równe części: mięso z kością na bulion, mięso gulaszowe, mięso mielone,
-            mięso na zrazy i rolady oraz mięso w kawałku na pieczeń.
+            <strong data-i18n="sets-note-title">Co zawiera paczka?</strong>
+            <span data-i18n="sets-note-desc">Równe części: mięso z kością na bulion, mięso gulaszowe, mięso mielone, mięso na zrazy i rolady oraz mięso w kawałku na pieczeń.</span>
           </div>
-
           <div style="margin-top:1.75rem;">
-            <a href="#kontakt" class="btn btn-green">Zamów zestaw</a>
+            <a href="#kontakt" class="btn btn-green" data-i18n="sets-btn">Zamów zestaw</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ══ O NAS ══ -->
+  <!-- O NAS -->
   <section id="o-nas">
     <div class="container">
       <div class="onas-inner">
         <div class="onas-img reveal">
-          <img src="assets/images/hereford-zblizenie.webp"
-               alt="Bydło Hereford w gospodarstwie Lubuski Hereford" />
+          <img src="assets/images/hereford-zblizenie.webp" alt="Bydło Hereford" />
         </div>
         <div class="onas-content reveal reveal-delay-1">
-          <span class="label">Nasze gospodarstwo</span>
-          <h2 class="section-title">Tradycja i pasja<br />od pokoleń</h2>
-          <p>
-            Jesteśmy rodzinnym gospodarstwem hodowlanym z Trzciela, w sercu Ziemi Lubuskiej.
-            To tutaj, na rozległych pastwiskach nad rzeką, wychowujemy nasze bydło rasy Hereford
-            z myślą o najwyższej jakości mięsa.
-          </p>
-          <p>
-            Wierzymy, że dobre mięso zaczyna się od szczęśliwego zwierzęcia. Dlatego nasze bydło
-            przez cały sezon przebywa na świeżym powietrzu, karmi się naturalną trawą i nie jest
-            poddawane stresowi intensywnej hodowli przemysłowej.
-          </p>
-          <p>
-            Model „od hodowcy do stołu" oznacza, że bierzemy pełną odpowiedzialność za każdy etap –
-            od narodzin zwierzęcia aż po dostarczenie mięsa bezpośrednio do Ciebie.
-          </p>
+          <span class="label"        data-i18n="about-label">Nasze gospodarstwo</span>
+          <h2 class="section-title"  data-i18n-html="about-title">Tradycja i pasja<br />od pokoleń</h2>
+          <p data-i18n="about-p1">Jesteśmy rodzinnym gospodarstwem hodowlanym z Trzciela, w sercu Ziemi Lubuskiej. To tutaj, na rozległych pastwiskach nad rzeką, wychowujemy nasze bydło rasy Hereford z myślą o najwyższej jakości mięsa.</p>
+          <p data-i18n="about-p2">Wierzymy, że dobre mięso zaczyna się od szczęśliwego zwierzęcia. Dlatego nasze bydło przez cały sezon przebywa na świeżym powietrzu, karmi się naturalną trawą i nie jest poddawane stresowi intensywnej hodowli przemysłowej.</p>
+          <p data-i18n="about-p3">Model „od hodowcy do stołu" oznacza, że bierzemy pełną odpowiedzialność za każdy etap – od narodzin zwierzęcia aż po dostarczenie mięsa bezpośrednio do Ciebie.</p>
           <div class="facts">
-            <div class="fact">
-              <p class="fact-title">Spokojny charakter</p>
-              <p class="fact-desc">Hereford to rasa wyjątkowo łagodna – stres negatywnie wpływa na jakość mięsa.</p>
-            </div>
-            <div class="fact">
-              <p class="fact-title">Marmurkowatość</p>
-              <p class="fact-desc">Tłuszcz śródmięśniowy nadaje mięsu soczystość i głęboki smak.</p>
-            </div>
-            <div class="fact">
-              <p class="fact-title">Wypas pastwiskowy</p>
-              <p class="fact-desc">Naturalna dieta trawiasta przekłada się na zdrowszy skład kwasów tłuszczowych.</p>
-            </div>
-            <div class="fact">
-              <p class="fact-title">Region lubuski</p>
-              <p class="fact-desc">Czyste powietrze, zielone łąki i brak przemysłowego sąsiedztwa.</p>
-            </div>
+            <div class="fact"><p class="fact-title" data-i18n="fact1-title">Spokojny charakter</p><p class="fact-desc" data-i18n="fact1-desc">Hereford to rasa wyjątkowo łagodna – stres negatywnie wpływa na jakość mięsa.</p></div>
+            <div class="fact"><p class="fact-title" data-i18n="fact2-title">Marmurkowatość</p><p class="fact-desc" data-i18n="fact2-desc">Tłuszcz śródmięśniowy nadaje mięsu soczystość i głęboki smak.</p></div>
+            <div class="fact"><p class="fact-title" data-i18n="fact3-title">Wypas pastwiskowy</p><p class="fact-desc" data-i18n="fact3-desc">Naturalna dieta trawiasta przekłada się na zdrowszy skład kwasów tłuszczowych.</p></div>
+            <div class="fact"><p class="fact-title" data-i18n="fact4-title">Region lubuski</p><p class="fact-desc" data-i18n="fact4-desc">Czyste powietrze, zielone łąki i brak przemysłowego sąsiedztwa.</p></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ══ OFERTA & CENNIK ══ -->
+  <!-- OFERTA -->
   <section id="oferta">
     <div class="container">
       <div class="oferta-head reveal">
-        <span class="label">Cennik</span>
-        <h2 class="section-title">Pełna oferta</h2>
-        <p class="section-desc">
-          Wszystkie elementy wołowe dostępne bezpośrednio od hodowcy.
-          Ceny podane za kilogram, chyba że zaznaczono inaczej.
-        </p>
+        <span class="label"       data-i18n="offer-label">Cennik</span>
+        <h2 class="section-title" data-i18n="offer-title">Pełna oferta</h2>
+        <p class="section-desc"   data-i18n="offer-desc">Wszystkie elementy wołowe dostępne bezpośrednio od hodowcy. Ceny podane za kilogram, chyba że zaznaczono inaczej.</p>
       </div>
-
-      <img
-        src="assets/images/stek-premium.webp"
-        alt="Premium stek wołowy z hodowli Hereford"
-        class="oferta-hero reveal"
-      />
-
+      <img src="assets/images/stek-premium.webp" alt="Premium stek wołowy" class="oferta-hero reveal" />
       <div class="tabs reveal">
-        <button class="tab-btn active" data-tab="steki">🥩 Steki</button>
-        <button class="tab-btn" data-tab="elementy">Elementy kulinarne</button>
-        <button class="tab-btn" data-tab="wyroby">Wyroby wołowe</button>
-        <button class="tab-btn" data-tab="zestawy">Zestawy</button>
+        <button class="tab-btn active" data-tab="steki"    data-i18n="tab-steaks">🥩 Steki</button>
+        <button class="tab-btn"        data-tab="elementy" data-i18n="tab-cuts">Elementy kulinarne</button>
+        <button class="tab-btn"        data-tab="wyroby"   data-i18n="tab-products">Wyroby wołowe</button>
+        <button class="tab-btn"        data-tab="zestawy"  data-i18n="tab-sets">Zestawy</button>
       </div>
 
-      <!-- STEKI -->
       <div class="tab-panel active" id="tab-steki">
-        <table class="price-table">
-          <tbody>
-            <tr>
-              <td>Antrykot i rostbef <span class="price-note">z kością</span></td>
-              <td>60 zł/kg</td>
-            </tr>
-            <tr>
-              <td>Antrykot i rostbef <span class="price-note">bez kości</span></td>
-              <td>75 zł/kg</td>
-            </tr>
-            <tr>
-              <td>Steki minutowe z udźca</td>
-              <td>65 zł/kg</td>
-            </tr>
-            <tr>
-              <td>Stek z łaty <span class="price-note">Bavette</span></td>
-              <td>55 zł/kg</td>
-            </tr>
-          </tbody>
-        </table>
+        <table class="price-table"><tbody>
+          <tr><td><span data-i18n="steak-rib-bone">Antrykot i rostbef z kością</span></td><td>60 zł/kg</td></tr>
+          <tr><td><span data-i18n="steak-rib-boneless">Antrykot i rostbef bez kości</span></td><td>75 zł/kg</td></tr>
+          <tr><td><span data-i18n="steak-rump">Steki minutowe z udźca</span></td><td>65 zł/kg</td></tr>
+          <tr><td><span data-i18n="steak-bavette">Stek z łaty</span> <span class="price-note" data-i18n="steak-bavette-note">Bavette</span></td><td>55 zł/kg</td></tr>
+        </tbody></table>
       </div>
 
-      <!-- ELEMENTY KULINARNE -->
       <div class="tab-panel" id="tab-elementy">
-        <table class="price-table">
-          <tbody>
-            <tr><td>Polędwica</td><td>150 zł/kg</td></tr>
-            <tr><td>Ligawa</td><td>65 zł/kg</td></tr>
-            <tr><td>Krzyżowa <span class="price-note">zrazowa górna</span></td><td>60 zł/kg</td></tr>
-            <tr><td>Zrazowa</td><td>55 zł/kg</td></tr>
-            <tr><td>Łopatka</td><td>50 zł/kg</td></tr>
-            <tr><td>Kark, mostek bez kości</td><td>45 zł/kg</td></tr>
-            <tr><td>Golonka z kością <span class="price-note">Ossobuco</span></td><td>40 zł/kg</td></tr>
-            <tr><td>Żeberka, mostek z kością, ogon</td><td>35 zł/kg</td></tr>
-            <tr><td>Gulasz drobny / Mięso mielone</td><td>35 zł/kg</td></tr>
-            <tr><td>Kości szpikowe cięte</td><td>15 zł/kg</td></tr>
-            <tr><td>Kości rosołowe, kolana</td><td>5 zł/kg</td></tr>
-          </tbody>
-        </table>
+        <table class="price-table"><tbody>
+          <tr><td><span data-i18n="cut-tenderloin">Polędwica</span></td><td>150 zł/kg</td></tr>
+          <tr><td><span data-i18n="cut-topround">Ligawa</span></td><td>65 zł/kg</td></tr>
+          <tr><td><span data-i18n="cut-sirloin">Krzyżowa</span> <span class="price-note" data-i18n="cut-sirloin-note">zrazowa górna</span></td><td>60 zł/kg</td></tr>
+          <tr><td><span data-i18n="cut-eyeround">Zrazowa</span></td><td>55 zł/kg</td></tr>
+          <tr><td><span data-i18n="cut-shoulder">Łopatka</span></td><td>50 zł/kg</td></tr>
+          <tr><td><span data-i18n="cut-neck-brisket">Kark, mostek bez kości</span></td><td>45 zł/kg</td></tr>
+          <tr><td><span data-i18n="cut-ossobuco">Golonka z kością</span> <span class="price-note" data-i18n="cut-ossobuco-note">Ossobuco</span></td><td>40 zł/kg</td></tr>
+          <tr><td><span data-i18n="cut-ribs">Żeberka, mostek z kością, ogon</span></td><td>35 zł/kg</td></tr>
+          <tr><td><span data-i18n="cut-stew-mince">Gulasz drobny / Mięso mielone</span></td><td>35 zł/kg</td></tr>
+          <tr><td><span data-i18n="cut-marrow">Kości szpikowe cięte</span></td><td>15 zł/kg</td></tr>
+          <tr><td><span data-i18n="cut-soup-bones">Kości rosołowe, kolana</span></td><td>5 zł/kg</td></tr>
+        </tbody></table>
       </div>
 
-      <!-- WYROBY -->
       <div class="tab-panel" id="tab-wyroby">
-        <table class="price-table">
-          <tbody>
-            <tr><td>Pastrami z mostka wołowego</td><td>110 zł/kg</td></tr>
-            <tr><td>Kabanosy wołowe wędzone</td><td>80 zł/kg</td></tr>
-            <tr><td>Szynka wołowa wędzona</td><td>70 zł/kg</td></tr>
-            <tr><td>Kiełbasa wołowa wędzona surowa</td><td>60 zł/kg</td></tr>
-            <tr><td>Łój wołowy topiony <span class="price-note">słoik 900 ml</span></td><td>20 zł/szt</td></tr>
-            <tr><td>Tatar mielony <span class="price-note">porcja 200 g</span></td><td>13 zł/porcja</td></tr>
-          </tbody>
-        </table>
+        <table class="price-table"><tbody>
+          <tr><td><span data-i18n="prod-pastrami">Pastrami z mostka wołowego</span></td><td>110 zł/kg</td></tr>
+          <tr><td><span data-i18n="prod-kabanos">Kabanosy wołowe wędzone</span></td><td>80 zł/kg</td></tr>
+          <tr><td><span data-i18n="prod-ham">Szynka wołowa wędzona</span></td><td>70 zł/kg</td></tr>
+          <tr><td><span data-i18n="prod-sausage">Kiełbasa wołowa wędzona surowa</span></td><td>60 zł/kg</td></tr>
+          <tr><td><span data-i18n="prod-tallow">Łój wołowy topiony</span> <span class="price-note" data-i18n="prod-tallow-note">słoik 900 ml</span></td><td>20 zł/szt</td></tr>
+          <tr><td><span data-i18n="prod-tartare">Tatar mielony</span> <span class="price-note" data-i18n="prod-tartare-note">porcja 200 g</span></td><td>13 zł/porcja</td></tr>
+        </tbody></table>
       </div>
 
-      <!-- ZESTAWY -->
       <div class="tab-panel" id="tab-zestawy">
-        <table class="price-table">
-          <tbody>
-            <tr>
-              <td>
-                Paczka 5 kg
-                <span class="price-note">mięso z kością na bulion, gulaszowe, mielone, na zrazy/rolady, na pieczeń</span>
-              </td>
-              <td>200 zł <span class="price-note">+ 30 zł wysyłka</span></td>
-            </tr>
-            <tr>
-              <td>
-                Paczka 10 kg
-                <span class="price-note">te same elementy co w paczce 5 kg, w podwójnej ilości</span>
-              </td>
-              <td>380 zł <span class="price-note">+ 40 zł wysyłka</span></td>
-            </tr>
-          </tbody>
-        </table>
+        <table class="price-table"><tbody>
+          <tr><td><span data-i18n="offer-set5">Paczka 5 kg</span><span class="price-note" data-i18n="offer-set5-note">mięso z kością na bulion, gulaszowe, mielone, na zrazy/rolady, na pieczeń</span></td><td>200 zł <span class="price-note" data-i18n="offer-set5-ship">+ 30 zł wysyłka</span></td></tr>
+          <tr><td><span data-i18n="offer-set10">Paczka 10 kg</span><span class="price-note" data-i18n="offer-set10-note">te same elementy co w paczce 5 kg, w podwójnej ilości</span></td><td>380 zł <span class="price-note" data-i18n="offer-set10-ship">+ 40 zł wysyłka</span></td></tr>
+        </tbody></table>
       </div>
 
       <div style="text-align:center;margin-top:2.5rem;" class="reveal">
-        <a href="#kontakt" class="btn btn-green">Zapytaj o zamówienie</a>
+        <a href="#kontakt" class="btn btn-green" data-i18n="offer-btn">Zapytaj o zamówienie</a>
       </div>
     </div>
   </section>
 
-  <!-- ══ JAK ZAMAWIAĆ ══ -->
+  <!-- DOSTAWA -->
   <section id="dostawa">
     <div class="container">
       <div class="dostawa-inner">
         <div class="reveal">
-          <span class="label">Zamówienie</span>
-          <h2 class="section-title">Jak zamawiać?</h2>
-          <p class="section-desc">
-            Zamawianie bezpośrednio od hodowcy jest proste.
-            Skontaktuj się z nami i wspólnie ustalimy szczegóły.
-          </p>
+          <span class="label"       data-i18n="order-label">Zamówienie</span>
+          <h2 class="section-title" data-i18n="order-title">Jak zamawiać?</h2>
+          <p class="section-desc"   data-i18n="order-desc">Zamawianie bezpośrednio od hodowcy jest proste. Skontaktuj się z nami i wspólnie ustalimy szczegóły.</p>
           <div class="steps">
-            <div class="step">
-              <div class="step-num">1</div>
-              <div>
-                <h4>Skontaktuj się z nami</h4>
-                <p>Zadzwoń, napisz na Messenger lub wyślij formularz kontaktowy. Chętnie odpowiemy na wszystkie pytania dotyczące dostępności i składu zamówienia.</p>
-              </div>
-            </div>
-            <div class="step">
-              <div class="step-num">2</div>
-              <div>
-                <h4>Wybierz produkty</h4>
-                <p>Wybierz gotowy zestaw (paczka 5 lub 10 kg) albo skompletuj zamówienie z konkretnych elementów według cennika.</p>
-              </div>
-            </div>
-            <div class="step">
-              <div class="step-num">3</div>
-              <div>
-                <h4>Ustalamy termin dostawy</h4>
-                <p>Razem ustalamy wygodny termin i formę dostawy – wysyłka kurierska lub odbiór osobisty w Trzcielu.</p>
-              </div>
-            </div>
-            <div class="step">
-              <div class="step-num">4</div>
-              <div>
-                <h4>Mięso trafia do Ciebie</h4>
-                <p>Pakujemy zamówienie próżniowo i wysyłamy w opakowaniach termoizolacyjnych, gwarantując świeżość w transporcie.</p>
-              </div>
-            </div>
+            <div class="step"><div class="step-num">1</div><div><h4 data-i18n="step1-title">Skontaktuj się z nami</h4><p data-i18n="step1-desc">Zadzwoń, napisz na Messenger lub wyślij formularz kontaktowy. Chętnie odpowiemy na wszystkie pytania dotyczące dostępności i składu zamówienia.</p></div></div>
+            <div class="step"><div class="step-num">2</div><div><h4 data-i18n="step2-title">Wybierz produkty</h4><p data-i18n="step2-desc">Wybierz gotowy zestaw (paczka 5 lub 10 kg) albo skompletuj zamówienie z konkretnych elementów według cennika.</p></div></div>
+            <div class="step"><div class="step-num">3</div><div><h4 data-i18n="step3-title">Ustalamy termin dostawy</h4><p data-i18n="step3-desc">Razem ustalamy wygodny termin i formę dostawy – wysyłka kurierska lub odbiór osobisty w Trzcielu.</p></div></div>
+            <div class="step"><div class="step-num">4</div><div><h4 data-i18n="step4-title">Mięso trafia do Ciebie</h4><p data-i18n="step4-desc">Pakujemy zamówienie próżniowo i wysyłamy w opakowaniach termoizolacyjnych, gwarantując świeżość w transporcie.</p></div></div>
           </div>
         </div>
-
         <div class="ship-card reveal reveal-delay-2">
-          <h3>Formy dostawy</h3>
+          <h3 data-i18n="ship-title">Formy dostawy</h3>
           <div class="ship-options">
-            <div class="ship-opt">
-              <div class="ship-icon">
-                <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-              </div>
-              <div>
-                <p class="ship-title">Wysyłka kurierska</p>
-                <p class="ship-desc">Paczka 5 kg – 30 zł · Paczka 10 kg – 40 zł<br />Opakowania termoizolacyjne z wkładami chłodzącymi. Dostawa na terenie całej Polski.</p>
-              </div>
-            </div>
-            <div class="ship-opt">
-              <div class="ship-icon">
-                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              </div>
-              <div>
-                <p class="ship-title">Odbiór osobisty</p>
-                <p class="ship-desc">Trzciel, woj. lubuskie – bez dodatkowych kosztów. Termin do uzgodnienia telefonicznie.</p>
-              </div>
-            </div>
-            <div class="ship-opt">
-              <div class="ship-icon">
-                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
-              </div>
-              <div>
-                <p class="ship-title">Zamówienie telefoniczne</p>
-                <p class="ship-desc">Zadzwoń lub napisz na Messenger – razem dobierzemy produkty i ustalimy termin.</p>
-              </div>
-            </div>
+            <div class="ship-opt"><div class="ship-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><p class="ship-title" data-i18n="ship1-title">Wysyłka kurierska</p><p class="ship-desc" data-i18n="ship1-desc">Paczka 5 kg – 30 zł · Paczka 10 kg – 40 zł. Opakowania termoizolacyjne z wkładami chłodzącymi. Dostawa na terenie całej Polski.</p></div></div>
+            <div class="ship-opt"><div class="ship-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><p class="ship-title" data-i18n="ship2-title">Odbiór osobisty</p><p class="ship-desc" data-i18n="ship2-desc">Trzciel, woj. lubuskie – bez dodatkowych kosztów. Termin do uzgodnienia telefonicznie.</p></div></div>
+            <div class="ship-opt"><div class="ship-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg></div><div><p class="ship-title" data-i18n="ship3-title">Zamówienie telefoniczne</p><p class="ship-desc" data-i18n="ship3-desc">Zadzwoń lub napisz na Messenger – razem dobierzemy produkty i ustalimy termin.</p></div></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ══ GALERIA ══ -->
+  <!-- GALERIA -->
   <section id="galeria">
     <div class="container">
       <div class="galeria-head reveal">
-        <span class="label">Nasze gospodarstwo</span>
-        <h2 class="section-title">Galeria</h2>
+        <span class="label"        data-i18n="gallery-label">Nasze gospodarstwo</span>
+        <h2 class="section-title"  data-i18n="gallery-title">Galeria</h2>
       </div>
       <div class="gallery">
-        <div class="gallery-item">
-          <img src="assets/images/hero-pastwisko.webp"
-               alt="Stado Hereford na pastwiskach Trzciela o świcie" />
-        </div>
-        <div class="gallery-item">
-          <img src="assets/images/stek-premium.webp"
-               alt="Premium stek wołowy z marmurkowaniem" />
-        </div>
-        <div class="gallery-item">
-          <img src="assets/images/hereford-zblizenie.webp"
-               alt="Bydło Hereford z bliska" />
-        </div>
-        <div class="gallery-item">
-          <img src="assets/images/paczka-miesna.webp"
-               alt="Zestaw mięsny 10 kg w skrzynce drewnianej" />
-        </div>
+        <div class="gallery-item"><img src="assets/images/hero-pastwisko.webp"     alt="Stado Hereford na pastwiskach Trzciela" /></div>
+        <div class="gallery-item"><img src="assets/images/stek-premium.webp"       alt="Premium stek wołowy" /></div>
+        <div class="gallery-item"><img src="assets/images/hereford-zblizenie.webp" alt="Bydło Hereford z bliska" /></div>
+        <div class="gallery-item"><img src="assets/images/paczka-miesna.webp"      alt="Zestaw mięsny w skrzynce" /></div>
       </div>
     </div>
   </section>
 
-  <!-- ══ KONTAKT ══ -->
+  <!-- KONTAKT -->
   <section id="kontakt">
     <div class="container">
       <div class="reveal" style="margin-bottom:3rem;">
-        <span class="label">Kontakt</span>
-        <h2 class="section-title">Skontaktuj się z nami</h2>
-        <p class="section-desc">
-          Masz pytania o dostępność, zamówienia lub odbiór osobisty? Chętnie pomożemy.
-        </p>
+        <span class="label"       data-i18n="contact-label">Kontakt</span>
+        <h2 class="section-title" data-i18n="contact-title">Skontaktuj się z nami</h2>
+        <p class="section-desc"   data-i18n="contact-desc">Masz pytania o dostępność, zamówienia lub odbiór osobisty? Chętnie pomożemy.</p>
       </div>
       <div class="kontakt-inner">
         <div class="reveal">
-          <div class="k-detail">
-            <div class="k-icon">
-              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <div>
-              <p class="k-label">Adres</p>
-              <p class="k-value">Trzciel, woj. lubuskie</p>
-            </div>
-          </div>
-          <div class="k-detail">
-            <div class="k-icon">
-              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
-            </div>
-            <div>
-              <p class="k-label">Telefon</p>
-              <p class="k-value"><a href="tel:+48000000000">[numer do uzupełnienia]</a></p>
-            </div>
-          </div>
-          <div class="k-detail">
-            <div class="k-icon">
-              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            </div>
-            <div>
-              <p class="k-label">E-mail</p>
-              <p class="k-value"><a href="mailto:kontakt@lubuskihereford.pl">[email do uzupełnienia]</a></p>
-            </div>
-          </div>
-
+          <div class="k-detail"><div class="k-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><p class="k-label" data-i18n="addr-label">Adres</p><p class="k-value">Trzciel, woj. lubuskie</p></div></div>
+          <div class="k-detail"><div class="k-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg></div><div><p class="k-label" data-i18n="phone-label">Telefon</p><p class="k-value"><a href="tel:+48000000000">[numer do uzupełnienia]</a></p></div></div>
+          <div class="k-detail"><div class="k-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><p class="k-label" data-i18n="email-label">E-mail</p><p class="k-value"><a href="mailto:kontakt@lubuskihereford.pl">[email do uzupełnienia]</a></p></div></div>
           <div class="social-row">
-            <a href="#" class="social-btn" aria-label="Facebook">
-              <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
-              Facebook
-            </a>
-            <a href="#" class="social-btn" aria-label="Instagram">
-              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-              Instagram
-            </a>
+            <a href="#" class="social-btn"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg> Facebook</a>
+            <a href="#" class="social-btn"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg> Instagram</a>
           </div>
-
           <div class="map-wrap">
-            <iframe
-              src="https://www.openstreetmap.org/export/embed.html?bbox=15.84%2C52.37%2C15.90%2C52.41&layer=mapnik&marker=52.3833%2C15.8667"
-              width="100%"
-              height="260"
-              style="border:0;display:block;"
-              loading="lazy"
-              title="Mapa dojazdu do Trzciela"
-            ></iframe>
+            <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=15.84%2C52.37%2C15.90%2C52.41&layer=mapnik&marker=52.3833%2C15.8667" width="100%" height="260" style="border:0;display:block;" loading="lazy" title="Trzciel"></iframe>
           </div>
         </div>
-
         <div class="contact-form reveal reveal-delay-1">
           <div id="form-content">
-            <h3>Wyślij wiadomość</h3>
-            <p class="form-sub">Odpowiemy tak szybko jak to możliwe, zazwyczaj w ciągu 24 godzin.</p>
+            <h3 data-i18n="form-title">Wyślij wiadomość</h3>
+            <p class="form-sub" data-i18n="form-desc">Odpowiemy tak szybko jak to możliwe, zazwyczaj w ciągu 24 godzin.</p>
             <form id="contact-form" novalidate>
               <div class="form-row">
-                <div class="form-group">
-                  <label for="fname">Imię</label>
-                  <input type="text" id="fname" name="fname" placeholder="Jan" required />
-                </div>
-                <div class="form-group">
-                  <label for="lname">Nazwisko</label>
-                  <input type="text" id="lname" name="lname" placeholder="Kowalski" />
-                </div>
+                <div class="form-group"><label for="fname" data-i18n="label-fname">Imię</label><input type="text" id="fname" data-i18n-ph="ph-fname" placeholder="Jan" required /></div>
+                <div class="form-group"><label for="lname" data-i18n="label-lname">Nazwisko</label><input type="text" id="lname" data-i18n-ph="ph-lname" placeholder="Kowalski" /></div>
               </div>
+              <div class="form-group"><label for="femail" data-i18n="label-email">Adres e-mail</label><input type="email" id="femail" data-i18n-ph="ph-email" placeholder="jan@example.pl" required /></div>
+              <div class="form-group"><label for="fphone"><span data-i18n="label-phone">Telefon</span> <span style="font-weight:400;text-transform:none;" data-i18n="label-phone-opt">(opcjonalnie)</span></label><input type="tel" id="fphone" data-i18n-ph="ph-phone" placeholder="+48 xxx xxx xxx" /></div>
               <div class="form-group">
-                <label for="email">Adres e-mail</label>
-                <input type="email" id="email" name="email" placeholder="jan@example.pl" required />
-              </div>
-              <div class="form-group">
-                <label for="phone">Telefon <span style="font-weight:400;text-transform:none;">(opcjonalnie)</span></label>
-                <input type="tel" id="phone" name="phone" placeholder="+48 xxx xxx xxx" />
-              </div>
-              <div class="form-group">
-                <label for="subject">Temat</label>
-                <select id="subject" name="subject">
-                  <option value="">Wybierz temat…</option>
-                  <option value="zamowienie">Zamówienie / cennik</option>
-                  <option value="dostawa">Informacje o dostawie</option>
-                  <option value="odbiór">Odbiór osobisty</option>
-                  <option value="inne">Inne pytanie</option>
+                <label for="fsubject" data-i18n="label-subject">Temat</label>
+                <select id="fsubject">
+                  <option value=""  data-i18n="select-default">Wybierz temat…</option>
+                  <option value="zamowienie" data-i18n="select-order">Zamówienie / cennik</option>
+                  <option value="dostawa"    data-i18n="select-delivery">Informacje o dostawie</option>
+                  <option value="odbior"     data-i18n="select-pickup">Odbiór osobisty</option>
+                  <option value="inne"       data-i18n="select-other">Inne pytanie</option>
                 </select>
               </div>
-              <div class="form-group">
-                <label for="message">Wiadomość</label>
-                <textarea id="message" name="message" placeholder="Napisz czego potrzebujesz…" required></textarea>
-              </div>
-              <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;">
-                Wyślij wiadomość
-              </button>
+              <div class="form-group"><label for="fmessage" data-i18n="label-message">Wiadomość</label><textarea id="fmessage" data-i18n-ph="ph-message" placeholder="Napisz czego potrzebujesz…" required></textarea></div>
+              <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;" data-i18n="submit-btn">Wyślij wiadomość</button>
             </form>
           </div>
           <div class="form-success" id="form-success">
-            <div class="success-check">
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <h4>Dziękujemy za wiadomość!</h4>
-            <p>Odezwiemy się najszybciej jak to możliwe.<br />Do usłyszenia!</p>
+            <div class="success-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <h4 data-i18n="success-title">Dziękujemy za wiadomość!</h4>
+            <p data-i18n="success-msg">Odezwiemy się najszybciej jak to możliwe. Do usłyszenia!</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ══ FOOTER ══ -->
+  <!-- FOOTER -->
   <footer>
     <div class="container">
       <div class="footer-inner">
         <div class="footer-brand">
           <img src="assets/images/logo.webp" alt="Lubuski Hereford" />
-          <p>
-            Rodzinne gospodarstwo hodowlane w Trzcielu. Wołowina premium rasy Hereford –
-            naturalny chów pastwiskowy, prosto od hodowcy na Twój stół.
-          </p>
+          <p data-i18n="footer-desc">Rodzinne gospodarstwo hodowlane w Trzcielu. Wołowina premium rasy Hereford – naturalny chów pastwiskowy, prosto od hodowcy na Twój stół.</p>
         </div>
         <div class="footer-col">
-          <h4>Nawigacja</h4>
+          <h4 data-i18n="footer-nav-title">Nawigacja</h4>
           <ul>
-            <li><a href="#dlaczego">Dlaczego my</a></li>
-            <li><a href="#bestsellery">Zestawy mięsne</a></li>
-            <li><a href="#o-nas">O nas</a></li>
-            <li><a href="#oferta">Oferta i cennik</a></li>
-            <li><a href="#galeria">Galeria</a></li>
-            <li><a href="#kontakt">Kontakt</a></li>
+            <li><a href="#dlaczego"    data-i18n="nav-why">Dlaczego my</a></li>
+            <li><a href="#bestsellery" data-i18n="nav-sets">Zestawy</a></li>
+            <li><a href="#o-nas"       data-i18n="nav-about">O nas</a></li>
+            <li><a href="#oferta"      data-i18n="nav-offer">Oferta</a></li>
+            <li><a href="#galeria"     data-i18n="nav-gallery">Galeria</a></li>
+            <li><a href="#kontakt"     data-i18n="nav-contact">Kontakt</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Dane kontaktowe</h4>
-          <p>
-            Trzciel<br />
-            woj. lubuskie<br /><br />
-            Tel: <a href="tel:+48000000000">[uzupełnij]</a><br />
-            E-mail: <a href="mailto:kontakt@lubuskihereford.pl">[uzupełnij]</a>
-          </p>
+          <h4 data-i18n="footer-contact-title">Dane kontaktowe</h4>
+          <p>Trzciel<br />woj. lubuskie<br /><br />Tel: <a href="tel:+48000000000">[uzupełnij]</a><br />E-mail: <a href="mailto:kontakt@lubuskihereford.pl">[uzupełnij]</a></p>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2025 Lubuski Hereford · Wszelkie prawa zastrzeżone</span>
-        <span>Trzciel · Woj. lubuskie · Polska</span>
+        <span data-i18n="footer-copy">© 2025 Lubuski Hereford · Wszelkie prawa zastrzeżone</span>
+        <span data-i18n="footer-location">Trzciel · Woj. lubuskie · Polska</span>
       </div>
     </div>
   </footer>
 
   <script>
-    // ── Nav scroll
-    const nav = document.getElementById('main-nav');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 60);
-    }, { passive: true });
+  // ── Translations ─────────────────────────────────────────────────────────
+  const T = {
+    pl: {
+      'nav-why':'Dlaczego my','nav-sets':'Zestawy','nav-about':'O nas','nav-offer':'Oferta','nav-gallery':'Galeria','nav-contact':'Kontakt',
+      'hero-location':'Trzciel\u00a0·\u00a0Woj. lubuskie','hero-title':'Wołowina premium<br />prosto z lubuskich pastwisk','hero-sub':'Rodzinne gospodarstwo hodowlane. Bydło rasy Hereford wychowane na zielonych łąkach Trzciela – od hodowcy prosto na Twój stół.','hero-btn1':'Sprawdź pełną ofertę','hero-btn2':'Nasze zestawy','hero-scroll':'Odkryj',
+      'why-label':'Nasza filozofia','why-title':'Dlaczego Lubuski Hereford?','why-desc':'Trzy filary, które wyróżniają nas na tle innych dostawców wołowiny w Polsce.',
+      'why-p1-title':'Rodzinna pasja','why-p1-desc':'Hodowla prowadzona z pokolenia na pokolenie. Każde zwierzę otoczone jest troską i opieką, bo wiemy, że to właśnie ona przekłada się na jakość mięsa.',
+      'why-p2-title':'Rasa Hereford','why-p2-desc':'Hereford to jedna z najcenniejszych ras mięsnych świata. Znana z wyjątkowej marmurkowatości, intensywnego smaku i spokojnego charakteru.',
+      'why-p3-title':'Naturalny chów','why-p3-desc':'Przez cały sezon zwierzęta pasą się na łąkach Trzciela. Bez sztucznych przyspieszaczy wzrostu – tylko natura, trawa i czyste powietrze.',
+      'sets-label':'Najpopularniejsze','sets-title':'Zestawy mięsne','sets-desc':'Wygodne paczki to najprostszy sposób na zakup różnorodnego przekroju całego zwierzęcia. Idealne dla rodziny i miłośników dobrej kuchni.',
+      'set5-name':'Paczka 5 kg','set5-for':'Idealna dla 2–3 osób','set5-ship':'+ 30 zł wysyłka','set-badge':'Bestseller','set10-name':'Paczka 10 kg','set10-for':'Idealna dla rodziny','set10-ship':'+ 40 zł wysyłka',
+      'sets-note-title':'Co zawiera paczka?','sets-note-desc':'Równe części: mięso z kością na bulion, mięso gulaszowe, mięso mielone, mięso na zrazy i rolady oraz mięso w kawałku na pieczeń.','sets-btn':'Zamów zestaw',
+      'about-label':'Nasze gospodarstwo','about-title':'Tradycja i pasja<br />od pokoleń',
+      'about-p1':'Jesteśmy rodzinnym gospodarstwem hodowlanym z Trzciela, w sercu Ziemi Lubuskiej. To tutaj, na rozległych pastwiskach nad rzeką, wychowujemy nasze bydło rasy Hereford z myślą o najwyższej jakości mięsa.',
+      'about-p2':'Wierzymy, że dobre mięso zaczyna się od szczęśliwego zwierzęcia. Dlatego nasze bydło przez cały sezon przebywa na świeżym powietrzu, karmi się naturalną trawą i nie jest poddawane stresowi intensywnej hodowli przemysłowej.',
+      'about-p3':'Model „od hodowcy do stołu" oznacza, że bierzemy pełną odpowiedzialność za każdy etap – od narodzin zwierzęcia aż po dostarczenie mięsa bezpośrednio do Ciebie.',
+      'fact1-title':'Spokojny charakter','fact1-desc':'Hereford to rasa wyjątkowo łagodna – stres negatywnie wpływa na jakość mięsa.',
+      'fact2-title':'Marmurkowatość','fact2-desc':'Tłuszcz śródmięśniowy nadaje mięsu soczystość i głęboki smak.',
+      'fact3-title':'Wypas pastwiskowy','fact3-desc':'Naturalna dieta trawiasta przekłada się na zdrowszy skład kwasów tłuszczowych.',
+      'fact4-title':'Region lubuski','fact4-desc':'Czyste powietrze, zielone łąki i brak przemysłowego sąsiedztwa.',
+      'offer-label':'Cennik','offer-title':'Pełna oferta','offer-desc':'Wszystkie elementy wołowe dostępne bezpośrednio od hodowcy. Ceny podane za kilogram, chyba że zaznaczono inaczej.',
+      'tab-steaks':'🥩 Steki','tab-cuts':'Elementy kulinarne','tab-products':'Wyroby wołowe','tab-sets':'Zestawy',
+      'steak-rib-bone':'Antrykot i rostbef z kością','steak-rib-boneless':'Antrykot i rostbef bez kości','steak-rump':'Steki minutowe z udźca','steak-bavette':'Stek z łaty','steak-bavette-note':'Bavette',
+      'cut-tenderloin':'Polędwica','cut-topround':'Ligawa','cut-sirloin':'Krzyżowa','cut-sirloin-note':'zrazowa górna','cut-eyeround':'Zrazowa','cut-shoulder':'Łopatka','cut-neck-brisket':'Kark, mostek bez kości','cut-ossobuco':'Golonka z kością','cut-ossobuco-note':'Ossobuco','cut-ribs':'Żeberka, mostek z kością, ogon','cut-stew-mince':'Gulasz drobny / Mięso mielone','cut-marrow':'Kości szpikowe cięte','cut-soup-bones':'Kości rosołowe, kolana',
+      'prod-pastrami':'Pastrami z mostka wołowego','prod-kabanos':'Kabanosy wołowe wędzone','prod-ham':'Szynka wołowa wędzona','prod-sausage':'Kiełbasa wołowa wędzona surowa','prod-tallow':'Łój wołowy topiony','prod-tallow-note':'słoik 900 ml','prod-tartare':'Tatar mielony','prod-tartare-note':'porcja 200 g',
+      'offer-set5':'Paczka 5 kg','offer-set5-note':'mięso z kością na bulion, gulaszowe, mielone, na zrazy/rolady, na pieczeń','offer-set5-ship':'+ 30 zł wysyłka','offer-set10':'Paczka 10 kg','offer-set10-note':'te same elementy co w paczce 5 kg, w podwójnej ilości','offer-set10-ship':'+ 40 zł wysyłka','offer-btn':'Zapytaj o zamówienie',
+      'order-label':'Zamówienie','order-title':'Jak zamawiać?','order-desc':'Zamawianie bezpośrednio od hodowcy jest proste. Skontaktuj się z nami i wspólnie ustalimy szczegóły.',
+      'step1-title':'Skontaktuj się z nami','step1-desc':'Zadzwoń, napisz na Messenger lub wyślij formularz kontaktowy. Chętnie odpowiemy na wszystkie pytania dotyczące dostępności i składu zamówienia.',
+      'step2-title':'Wybierz produkty','step2-desc':'Wybierz gotowy zestaw (paczka 5 lub 10 kg) albo skompletuj zamówienie z konkretnych elementów według cennika.',
+      'step3-title':'Ustalamy termin dostawy','step3-desc':'Razem ustalamy wygodny termin i formę dostawy – wysyłka kurierska lub odbiór osobisty w Trzcielu.',
+      'step4-title':'Mięso trafia do Ciebie','step4-desc':'Pakujemy zamówienie próżniowo i wysyłamy w opakowaniach termoizolacyjnych, gwarantując świeżość w transporcie.',
+      'ship-title':'Formy dostawy','ship1-title':'Wysyłka kurierska','ship1-desc':'Paczka 5 kg – 30 zł · Paczka 10 kg – 40 zł. Opakowania termoizolacyjne z wkładami chłodzącymi. Dostawa na terenie całej Polski.',
+      'ship2-title':'Odbiór osobisty','ship2-desc':'Trzciel, woj. lubuskie – bez dodatkowych kosztów. Termin do uzgodnienia telefonicznie.',
+      'ship3-title':'Zamówienie telefoniczne','ship3-desc':'Zadzwoń lub napisz na Messenger – razem dobierzemy produkty i ustalimy termin.',
+      'gallery-label':'Nasze gospodarstwo','gallery-title':'Galeria',
+      'contact-label':'Kontakt','contact-title':'Skontaktuj się z nami','contact-desc':'Masz pytania o dostępność, zamówienia lub odbiór osobisty? Chętnie pomożemy.',
+      'addr-label':'Adres','phone-label':'Telefon','email-label':'E-mail',
+      'form-title':'Wyślij wiadomość','form-desc':'Odpowiemy tak szybko jak to możliwe, zazwyczaj w ciągu 24 godzin.',
+      'label-fname':'Imię','label-lname':'Nazwisko','label-email':'Adres e-mail','label-phone':'Telefon','label-phone-opt':'(opcjonalnie)','label-subject':'Temat','label-message':'Wiadomość',
+      'ph-fname':'Jan','ph-lname':'Kowalski','ph-email':'jan@example.pl','ph-phone':'+48 xxx xxx xxx','ph-message':'Napisz czego potrzebujesz…',
+      'select-default':'Wybierz temat…','select-order':'Zamówienie / cennik','select-delivery':'Informacje o dostawie','select-pickup':'Odbiór osobisty','select-other':'Inne pytanie',
+      'submit-btn':'Wyślij wiadomość','success-title':'Dziękujemy za wiadomość!','success-msg':'Odezwiemy się najszybciej jak to możliwe. Do usłyszenia!',
+      'footer-desc':'Rodzinne gospodarstwo hodowlane w Trzcielu. Wołowina premium rasy Hereford – naturalny chów pastwiskowy, prosto od hodowcy na Twój stół.',
+      'footer-nav-title':'Nawigacja','footer-contact-title':'Dane kontaktowe','footer-copy':'© 2025 Lubuski Hereford · Wszelkie prawa zastrzeżone','footer-location':'Trzciel · Woj. lubuskie · Polska'
+    },
+    en: {
+      'nav-why':'Why us','nav-sets':'Packages','nav-about':'About','nav-offer':'Offer','nav-gallery':'Gallery','nav-contact':'Contact',
+      'hero-location':'Trzciel\u00a0·\u00a0Lubuskie Region','hero-title':'Premium beef<br />from Lubusz meadows','hero-sub':'A family-run cattle farm. Hereford breed raised on the green pastures of Trzciel – straight from the farmer to your table.','hero-btn1':'View full offer','hero-btn2':'Our packages','hero-scroll':'Discover',
+      'why-label':'Our philosophy','why-title':'Why Lubuski Hereford?','why-desc':'Three pillars that set us apart from other beef suppliers in Poland.',
+      'why-p1-title':'Family passion','why-p1-desc':'A farm run for generations. Every animal is cared for with dedication, because we know that care is what translates into the quality of meat.',
+      'why-p2-title':'Hereford breed','why-p2-desc':'Hereford is one of the world\'s most prized beef breeds, known for exceptional marbling, rich flavour and calm temperament.',
+      'why-p3-title':'Natural grazing','why-p3-desc':'Throughout the season cattle graze freely on Trzciel\'s meadows. No artificial growth promoters – just nature, grass and clean air.',
+      'sets-label':'Most popular','sets-title':'Meat packages','sets-desc':'Convenient boxes are the simplest way to buy a diverse cross-section of the whole animal. Perfect for families and food lovers.',
+      'set5-name':'5 kg package','set5-for':'Ideal for 2–3 people','set5-ship':'+ 30 PLN shipping','set-badge':'Bestseller','set10-name':'10 kg package','set10-for':'Ideal for a family','set10-ship':'+ 40 PLN shipping',
+      'sets-note-title':'What\'s in the package?','sets-note-desc':'Equal portions of: bone-in broth meat, stewing meat, ground beef, meat for roulades and rolls, and a roasting joint.','sets-btn':'Order a package',
+      'about-label':'Our farm','about-title':'Tradition and passion<br />for generations',
+      'about-p1':'We are a family cattle farm from Trzciel, in the heart of the Lubuskie region. Here, on the vast riverside pastures, we raise our Hereford cattle with the finest quality meat in mind.',
+      'about-p2':'We believe great meat starts with a happy animal. Our cattle spend the entire season outdoors, grazing on natural grass, free from the stress of industrial farming.',
+      'about-p3':'Our "farm to table" model means we take full responsibility for every stage – from the birth of the animal to the delivery of meat directly to you.',
+      'fact1-title':'Calm temperament','fact1-desc':'Hereford is an exceptionally gentle breed – stress negatively affects meat quality.',
+      'fact2-title':'Marbling','fact2-desc':'Intramuscular fat gives the meat its juiciness and rich, deep flavour.',
+      'fact3-title':'Pasture-raised','fact3-desc':'A natural grass diet leads to a healthier fatty acid profile in the meat.',
+      'fact4-title':'Lubuskie region','fact4-desc':'Clean air, green meadows and no industrial neighbours.',
+      'offer-label':'Price list','offer-title':'Full offer','offer-desc':'All beef cuts available directly from the breeder. Prices per kilogram unless stated otherwise.',
+      'tab-steaks':'🥩 Steaks','tab-cuts':'Culinary cuts','tab-products':'Beef products','tab-sets':'Packages',
+      'steak-rib-bone':'Ribeye & sirloin bone-in','steak-rib-boneless':'Ribeye & sirloin boneless','steak-rump':'Rump minute steaks','steak-bavette':'Flank steak','steak-bavette-note':'Bavette',
+      'cut-tenderloin':'Tenderloin','cut-topround':'Top round','cut-sirloin':'Top sirloin','cut-sirloin-note':'top rump','cut-eyeround':'Eye of round','cut-shoulder':'Shoulder','cut-neck-brisket':'Neck, boneless brisket','cut-ossobuco':'Bone-in shank','cut-ossobuco-note':'Ossobuco','cut-ribs':'Ribs, bone-in brisket, oxtail','cut-stew-mince':'Stewing meat / Ground beef','cut-marrow':'Sliced marrow bones','cut-soup-bones':'Soup bones, knuckles',
+      'prod-pastrami':'Beef brisket pastrami','prod-kabanos':'Smoked beef kabanos','prod-ham':'Smoked beef ham','prod-sausage':'Raw smoked beef sausage','prod-tallow':'Rendered beef tallow','prod-tallow-note':'900 ml jar','prod-tartare':'Ground beef tartare','prod-tartare-note':'200 g portion',
+      'offer-set5':'5 kg package','offer-set5-note':'bone-in broth meat, stewing, ground beef, for roulades/rolls, roasting joint','offer-set5-ship':'+ 30 PLN shipping','offer-set10':'10 kg package','offer-set10-note':'same cuts as 5 kg package, double the quantity','offer-set10-ship':'+ 40 PLN shipping','offer-btn':'Enquire about an order',
+      'order-label':'Ordering','order-title':'How to order?','order-desc':'Ordering directly from the breeder is simple. Get in touch and we\'ll work out the details together.',
+      'step1-title':'Contact us','step1-desc':'Call us, message on Messenger, or send the contact form. We\'ll answer any questions about availability and order contents.',
+      'step2-title':'Choose your products','step2-desc':'Choose a ready-made package (5 or 10 kg) or put together a custom order from specific cuts according to the price list.',
+      'step3-title':'We agree on delivery','step3-desc':'Together we agree on a convenient date and method – courier shipping or personal collection in Trzciel.',
+      'step4-title':'Meat arrives at your door','step4-desc':'We vacuum-pack the order and ship it in insulated packaging to guarantee freshness in transit.',
+      'ship-title':'Delivery options','ship1-title':'Courier delivery','ship1-desc':'5 kg package – 30 PLN · 10 kg package – 40 PLN. Insulated packaging with cooling packs. Delivery throughout Poland.',
+      'ship2-title':'Personal collection','ship2-desc':'Trzciel, Lubuskie – no extra charge. Arrange a time by phone.',
+      'ship3-title':'Phone order','ship3-desc':'Call or message on Messenger – we\'ll select products together and agree on a schedule.',
+      'gallery-label':'Our farm','gallery-title':'Gallery',
+      'contact-label':'Contact','contact-title':'Get in touch','contact-desc':'Questions about availability, orders or personal collection? We\'re happy to help.',
+      'addr-label':'Address','phone-label':'Phone','email-label':'E-mail',
+      'form-title':'Send a message','form-desc':'We\'ll reply as soon as possible, usually within 24 hours.',
+      'label-fname':'First name','label-lname':'Last name','label-email':'Email address','label-phone':'Phone','label-phone-opt':'(optional)','label-subject':'Subject','label-message':'Message',
+      'ph-fname':'John','ph-lname':'Smith','ph-email':'john@example.com','ph-phone':'+48 xxx xxx xxx','ph-message':'Tell us what you need…',
+      'select-default':'Select a topic…','select-order':'Order / price list','select-delivery':'Delivery information','select-pickup':'Personal collection','select-other':'Other question',
+      'submit-btn':'Send message','success-title':'Thank you for your message!','success-msg':'We\'ll get back to you as soon as possible. Speak soon!',
+      'footer-desc':'A family cattle farm in Trzciel. Premium Hereford beef – natural pasture grazing, straight from the farmer to your table.',
+      'footer-nav-title':'Navigation','footer-contact-title':'Contact details','footer-copy':'© 2025 Lubuski Hereford · All rights reserved','footer-location':'Trzciel · Lubuskie · Poland'
+    },
+    de: {
+      'nav-why':'Warum wir','nav-sets':'Pakete','nav-about':'Über uns','nav-offer':'Angebot','nav-gallery':'Galerie','nav-contact':'Kontakt',
+      'hero-location':'Trzciel\u00a0·\u00a0Lebus / Polen','hero-title':'Premium-Rindfleisch<br />von lebusen Weiden','hero-sub':'Ein Familienbetrieb. Hereford-Rinder aufgezogen auf den grünen Weiden von Trzciel – direkt vom Züchter auf Ihren Tisch.','hero-btn1':'Vollständiges Angebot','hero-btn2':'Unsere Pakete','hero-scroll':'Entdecken',
+      'why-label':'Unsere Philosophie','why-title':'Warum Lubuski Hereford?','why-desc':'Drei Säulen, die uns von anderen Rindfleischlieferanten in Polen unterscheiden.',
+      'why-p1-title':'Familienleidenschaft','why-p1-desc':'Generationenlange Tierzucht. Jedes Tier wird mit Hingabe gepflegt, denn wir wissen, dass Fürsorge die Fleischqualität bestimmt.',
+      'why-p2-title':'Rasse Hereford','why-p2-desc':'Hereford ist eine der wertvollsten Fleischrassen der Welt – bekannt für außergewöhnliche Marmorierung, intensiven Geschmack und ruhiges Temperament.',
+      'why-p3-title':'Naturgemäße Haltung','why-p3-desc':'Die Tiere weiden die ganze Saison auf den Wiesen Trzciels. Ohne Wachstumsförderer – nur Natur, Gras und frische Luft.',
+      'sets-label':'Beliebteste','sets-title':'Fleischpakete','sets-desc':'Praktische Pakete sind der einfachste Weg, eine abwechslungsreiche Auswahl des ganzen Tieres zu kaufen. Ideal für Familien und Feinschmecker.',
+      'set5-name':'5 kg Paket','set5-for':'Ideal für 2–3 Personen','set5-ship':'+ 30 PLN Versand','set-badge':'Bestseller','set10-name':'10 kg Paket','set10-for':'Ideal für die Familie','set10-ship':'+ 40 PLN Versand',
+      'sets-note-title':'Was ist im Paket?','sets-note-desc':'Gleiche Anteile: Suppenfleisch mit Knochen, Gulaschfleisch, Hackfleisch, Fleisch für Rouladen sowie ein Bratenstück.','sets-btn':'Paket bestellen',
+      'about-label':'Unser Betrieb','about-title':'Tradition und Leidenschaft<br />seit Generationen',
+      'about-p1':'Wir sind ein Familienbetrieb aus Trzciel im Herzen der Lebuser Landschaft. Auf unseren weitläufigen Flusswiesen züchten wir Hereford-Rinder mit dem Ziel höchster Fleischqualität.',
+      'about-p2':'Wir glauben: Gutes Fleisch beginnt mit einem glücklichen Tier. Unsere Rinder verbringen die gesamte Saison im Freien, fressen natürliches Gras und werden nicht dem Stress intensiver Industriehaltung ausgesetzt.',
+      'about-p3':'Unser „Farm to Table"-Modell bedeutet: Wir tragen volle Verantwortung für jeden Schritt – von der Geburt des Tieres bis zur Lieferung des Fleisches direkt zu Ihnen.',
+      'fact1-title':'Ruhiges Temperament','fact1-desc':'Hereford ist eine besonders sanfte Rasse – Stress wirkt sich negativ auf die Fleischqualität aus.',
+      'fact2-title':'Marmorierung','fact2-desc':'Intramuskuläres Fett verleiht dem Fleisch Saftigkeit und tiefen Geschmack.',
+      'fact3-title':'Weidehaltung','fact3-desc':'Natürliche Grasernährung führt zu einem gesünderen Fettsäureprofil.',
+      'fact4-title':'Lebuser Region','fact4-desc':'Saubere Luft, grüne Wiesen und keine industrielle Nachbarschaft.',
+      'offer-label':'Preisliste','offer-title':'Vollständiges Angebot','offer-desc':'Alle Rindfleischstücke direkt vom Züchter. Preise pro Kilogramm, sofern nicht anders angegeben.',
+      'tab-steaks':'🥩 Steaks','tab-cuts':'Teilstücke','tab-products':'Rindfleischprodukte','tab-sets':'Pakete',
+      'steak-rib-bone':'Hochrippe & Roastbeef mit Knochen','steak-rib-boneless':'Hochrippe & Roastbeef ohne Knochen','steak-rump':'Minutensteaks aus der Keule','steak-bavette':'Bavette-Steak','steak-bavette-note':'Flanke',
+      'cut-tenderloin':'Rinderfilet','cut-topround':'Oberschale','cut-sirloin':'Hüfte','cut-sirloin-note':'Hüftsteak','cut-eyeround':'Unterschale','cut-shoulder':'Schulter','cut-neck-brisket':'Nacken, Brustkern ohne Knochen','cut-ossobuco':'Haxe mit Knochen','cut-ossobuco-note':'Ossobuco','cut-ribs':'Rippchen, Brust mit Knochen, Schwanz','cut-stew-mince':'Gulaschfleisch / Hackfleisch','cut-marrow':'Geschnittene Markknochen','cut-soup-bones':'Suppenknochen, Knöchel',
+      'prod-pastrami':'Rinderbrust-Pastrami','prod-kabanos':'Geräucherte Rinder-Kabanossi','prod-ham':'Geräucherter Rinderschinken','prod-sausage':'Rinderwurst, roh geräuchert','prod-tallow':'Ausgelassener Rindertalg','prod-tallow-note':'900 ml Glas','prod-tartare':'Hackfleisch-Tatar','prod-tartare-note':'200 g Portion',
+      'offer-set5':'5 kg Paket','offer-set5-note':'Suppenfleisch mit Knochen, Gulasch, Hackfleisch, für Rouladen, Bratenstück','offer-set5-ship':'+ 30 PLN Versand','offer-set10':'10 kg Paket','offer-set10-note':'dieselben Teile wie im 5 kg Paket, doppelte Menge','offer-set10-ship':'+ 40 PLN Versand','offer-btn':'Bestellung anfragen',
+      'order-label':'Bestellung','order-title':'Wie bestellen?','order-desc':'Direkt beim Züchter zu bestellen ist einfach. Kontaktieren Sie uns und wir klären gemeinsam die Details.',
+      'step1-title':'Kontakt aufnehmen','step1-desc':'Rufen Sie an, schreiben Sie auf Messenger oder senden Sie das Kontaktformular. Wir beantworten gerne alle Fragen zur Verfügbarkeit und Bestellzusammensetzung.',
+      'step2-title':'Produkte auswählen','step2-desc':'Wählen Sie ein fertiges Paket (5 oder 10 kg) oder stellen Sie eine individuelle Bestellung aus konkreten Teilstücken zusammen.',
+      'step3-title':'Liefertermin vereinbaren','step3-desc':'Gemeinsam vereinbaren wir einen bequemen Termin – Kurierversand oder Abholung in Trzciel.',
+      'step4-title':'Das Fleisch kommt zu Ihnen','step4-desc':'Wir vakuumverpacken die Bestellung und versenden sie in Isolierverpackungen, die Frische während des Transports garantieren.',
+      'ship-title':'Lieferoptionen','ship1-title':'Kurierversand','ship1-desc':'5 kg Paket – 30 PLN · 10 kg Paket – 40 PLN. Isolierverpackung mit Kühlakkus. Lieferung in ganz Polen.',
+      'ship2-title':'Selbstabholung','ship2-desc':'Trzciel, Lebuser Land – kostenlos. Termin telefonisch vereinbaren.',
+      'ship3-title':'Telefonische Bestellung','ship3-desc':'Rufen Sie an oder schreiben Sie auf Messenger – wir wählen gemeinsam die Produkte aus.',
+      'gallery-label':'Unser Betrieb','gallery-title':'Galerie',
+      'contact-label':'Kontakt','contact-title':'Kontaktieren Sie uns','contact-desc':'Fragen zu Verfügbarkeit, Bestellungen oder Selbstabholung? Wir helfen gerne.',
+      'addr-label':'Adresse','phone-label':'Telefon','email-label':'E-Mail',
+      'form-title':'Nachricht senden','form-desc':'Wir antworten so schnell wie möglich, in der Regel innerhalb von 24 Stunden.',
+      'label-fname':'Vorname','label-lname':'Nachname','label-email':'E-Mail-Adresse','label-phone':'Telefon','label-phone-opt':'(optional)','label-subject':'Betreff','label-message':'Nachricht',
+      'ph-fname':'Hans','ph-lname':'Müller','ph-email':'hans@example.de','ph-phone':'+48 xxx xxx xxx','ph-message':'Schreiben Sie uns, was Sie benötigen…',
+      'select-default':'Thema auswählen…','select-order':'Bestellung / Preisliste','select-delivery':'Lieferinformationen','select-pickup':'Selbstabholung','select-other':'Andere Frage',
+      'submit-btn':'Nachricht senden','success-title':'Danke für Ihre Nachricht!','success-msg':'Wir melden uns so schnell wie möglich. Auf bald!',
+      'footer-desc':'Familienbetrieb in Trzciel. Premium Hereford-Rindfleisch – natürliche Weidehaltung, direkt vom Züchter auf Ihren Tisch.',
+      'footer-nav-title':'Navigation','footer-contact-title':'Kontaktdaten','footer-copy':'© 2025 Lubuski Hereford · Alle Rechte vorbehalten','footer-location':'Trzciel · Lebuser Land · Polen'
+    },
+    uk: {
+      'nav-why':'Чому ми','nav-sets':'Набори','nav-about':'Про нас','nav-offer':'Пропозиція','nav-gallery':'Галерея','nav-contact':'Контакт',
+      'hero-location':'Тшцель\u00a0·\u00a0Любуське воєводство','hero-title':'М\'ясо яловичини преміум<br />з Любуських пасовищ','hero-sub':'Сімейне тваринницьке господарство. Худоба породи Герефорд, вирощена на зелених луках Тшцеля – від фермера прямо на Ваш стіл.','hero-btn1':'Переглянути пропозицію','hero-btn2':'Наші набори','hero-scroll':'Дізнатися',
+      'why-label':'Наша філософія','why-title':'Чому Lubuski Hereford?','why-desc':'Три стовпи, які відрізняють нас від інших постачальників яловичини в Польщі.',
+      'why-p1-title':'Сімейна пристрасть','why-p1-desc':'Господарство ведеться з покоління в покоління. Кожна тварина оточена піклуванням, адже ми знаємо, що саме воно визначає якість м\'яса.',
+      'why-p2-title':'Порода Герефорд','why-p2-desc':'Герефорд – одна з найцінніших м\'ясних порід світу. Відома винятковою мармуровістю, насиченим смаком і спокійним характером.',
+      'why-p3-title':'Природне вирощування','why-p3-desc':'Протягом усього сезону тварини пасуться на луках Тшцеля. Без стимуляторів росту – лише природа, трава та чисте повітря.',
+      'sets-label':'Найпопулярніше','sets-title':'М\'ясні набори','sets-desc':'Зручні набори – найпростіший спосіб придбати різноманітну нарізку цілої туші. Ідеально для сім\'ї та поціновувачів доброї кухні.',
+      'set5-name':'Набір 5 кг','set5-for':'Ідеально для 2–3 осіб','set5-ship':'+ 30 зл доставка','set-badge':'Бестселер','set10-name':'Набір 10 кг','set10-for':'Ідеально для сім\'ї','set10-ship':'+ 40 зл доставка',
+      'sets-note-title':'Що входить до набору?','sets-note-desc':'Рівні частини: м\'ясо з кісткою для бульйону, гуляшне, мелене, для завиванців та рулетів, а також шматок для запікання.','sets-btn':'Замовити набір',
+      'about-label':'Наше господарство','about-title':'Традиція і пристрасть<br />крізь покоління',
+      'about-p1':'Ми – сімейне тваринницьке господарство з Тшцеля, в серці Любуського краю. Тут, на широких заплавних пасовищах, ми вирощуємо худобу породи Герефорд з думкою про найвищу якість м\'яса.',
+      'about-p2':'Ми вважаємо, що добре м\'ясо починається зі щасливої тварини. Тому наша худоба весь сезон перебуває на свіжому повітрі, харчується природньою травою і не піддається стресу інтенсивного промислового утримання.',
+      'about-p3':'Модель «від фермера до столу» означає, що ми несемо повну відповідальність за кожен етап – від народження тварини до доставки м\'яса безпосередньо до Вас.',
+      'fact1-title':'Спокійний характер','fact1-desc':'Герефорд – надзвичайно лагідна порода – стрес негативно впливає на якість м\'яса.',
+      'fact2-title':'Мармуровість','fact2-desc':'Внутрішньом\'язовий жир надає м\'ясу соковитість і глибокий смак.',
+      'fact3-title':'Пасовищне утримання','fact3-desc':'Природна трав\'яна дієта забезпечує здоровіший жирнокислотний склад м\'яса.',
+      'fact4-title':'Любуський регіон','fact4-desc':'Чисте повітря, зелені луки і відсутність промислового сусідства.',
+      'offer-label':'Прайс-лист','offer-title':'Повна пропозиція','offer-desc':'Усі частини яловичини доступні безпосередньо від фермера. Ціни за кілограм, якщо не вказано інше.',
+      'tab-steaks':'🥩 Стейки','tab-cuts':'Кулінарні відруби','tab-products':'Вироби з яловичини','tab-sets':'Набори',
+      'steak-rib-bone':'Антрекот і ростбіф з кісткою','steak-rib-boneless':'Антрекот і ростбіф без кістки','steak-rump':'Стейки хвилинні з окосту','steak-bavette':'Стейк з пашини','steak-bavette-note':'Bavette',
+      'cut-tenderloin':'Вирізка','cut-topround':'Лігава','cut-sirloin':'Крижова','cut-sirloin-note':'верхній зразок','cut-eyeround':'Зразова','cut-shoulder':'Лопатка','cut-neck-brisket':'Шия, грудинка без кістки','cut-ossobuco':'Голяшка з кісткою','cut-ossobuco-note':'Ossobuco','cut-ribs':'Ребра, грудинка з кісткою, хвіст','cut-stew-mince':'Гуляш / Фарш','cut-marrow':'Мозкові кістки нарізані','cut-soup-bones':'Бульйонні кістки, коліна',
+      'prod-pastrami':'Пастрамі з яловичої грудинки','prod-kabanos':'Копчені яловичі кабаноси','prod-ham':'Копчена яловича шинка','prod-sausage':'Сира копчена яловича ковбаса','prod-tallow':'Витоплений яловичий жир','prod-tallow-note':'банка 900 мл','prod-tartare':'Тартар мелений','prod-tartare-note':'порція 200 г',
+      'offer-set5':'Набір 5 кг','offer-set5-note':'м\'ясо з кісткою для бульйону, гуляшне, мелене, для завиванців, для запікання','offer-set5-ship':'+ 30 зл доставка','offer-set10':'Набір 10 кг','offer-set10-note':'ті самі частини, що й у наборі 5 кг, вдвічі більше','offer-set10-ship':'+ 40 зл доставка','offer-btn':'Запитати про замовлення',
+      'order-label':'Замовлення','order-title':'Як замовити?','order-desc':'Замовлення безпосередньо від фермера – це просто. Зв\'яжіться з нами і разом узгодимо деталі.',
+      'step1-title':'Зв\'яжіться з нами','step1-desc':'Зателефонуйте, напишіть у Messenger або надішліть форму. Ми відповімо на всі питання щодо наявності та складу замовлення.',
+      'step2-title':'Оберіть продукти','step2-desc':'Оберіть готовий набір (5 або 10 кг) або складіть індивідуальне замовлення з конкретних відрубів згідно прайс-листа.',
+      'step3-title':'Узгоджуємо доставку','step3-desc':'Разом узгоджуємо зручний термін – кур\'єрська доставка або самовивіз у Тшцелі.',
+      'step4-title':'М\'ясо прибуває до Вас','step4-desc':'Пакуємо замовлення у вакуум і відправляємо в термоізоляційних упаковках, гарантуючи свіжість під час транспортування.',
+      'ship-title':'Способи доставки','ship1-title':'Кур\'єрська доставка','ship1-desc':'Набір 5 кг – 30 зл · Набір 10 кг – 40 зл. Термоізоляційні пакети з охолоджувальними вкладками. Доставка по всій Польщі.',
+      'ship2-title':'Самовивіз','ship2-desc':'Тшцель, Любуське воєводство – безкоштовно. Дату узгодити телефоном.',
+      'ship3-title':'Замовлення по телефону','ship3-desc':'Зателефонуйте або напишіть у Messenger – разом підберемо продукти і узгодимо терміни.',
+      'gallery-label':'Наше господарство','gallery-title':'Галерея',
+      'contact-label':'Контакт','contact-title':'Зв\'яжіться з нами','contact-desc':'Маєте питання щодо наявності, замовлень або самовивозу? Ми готові допомогти.',
+      'addr-label':'Адреса','phone-label':'Телефон','email-label':'E-mail',
+      'form-title':'Надіслати повідомлення','form-desc':'Ми відповімо якнайшвидше, зазвичай протягом 24 годин.',
+      'label-fname':'Ім\'я','label-lname':'Прізвище','label-email':'Електронна пошта','label-phone':'Телефон','label-phone-opt':'(необов\'язково)','label-subject':'Тема','label-message':'Повідомлення',
+      'ph-fname':'Іван','ph-lname':'Коваленко','ph-email':'ivan@example.ua','ph-phone':'+48 xxx xxx xxx','ph-message':'Напишіть, що Вам потрібно…',
+      'select-default':'Оберіть тему…','select-order':'Замовлення / прайс-лист','select-delivery':'Інформація про доставку','select-pickup':'Самовивіз','select-other':'Інше питання',
+      'submit-btn':'Надіслати повідомлення','success-title':'Дякуємо за повідомлення!','success-msg':'Ми відповімо якнайшвидше. До зв\'язку!',
+      'footer-desc':'Сімейне тваринницьке господарство в Тшцелі. Яловичина преміум породи Герефорд – природне пасовищне утримання, від фермера прямо на Ваш стіл.',
+      'footer-nav-title':'Навігація','footer-contact-title':'Контактні дані','footer-copy':'© 2025 Lubuski Hereford · Усі права захищено','footer-location':'Тшцель · Любуське · Польща'
+    }
+  };
 
-    // ── Hamburger
-    const hamburger = document.getElementById('hamburger');
-    const navLinks  = document.getElementById('nav-links');
-    hamburger.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      hamburger.classList.toggle('open', open);
-      hamburger.setAttribute('aria-expanded', open);
+  const ogLocale = { pl:'pl_PL', en:'en_GB', de:'de_DE', uk:'uk_UA' };
+  const htmlLang = { pl:'pl', en:'en', de:'de', uk:'uk' };
+
+  function applyLang(lang) {
+    const t = T[lang] || T.pl;
+    // text nodes
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      if (t[el.dataset.i18n] !== undefined) el.textContent = t[el.dataset.i18n];
     });
-    navLinks.querySelectorAll('a').forEach(a =>
-      a.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        hamburger.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
-      })
-    );
-
-    // ── Tabs
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('tab-' + target).classList.add('active');
-      });
+    // html nodes (for <br> in headings)
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      if (t[el.dataset.i18nHtml] !== undefined) el.innerHTML = t[el.dataset.i18nHtml];
     });
-
-    // ── Contact form (demo – no backend)
-    document.getElementById('contact-form').addEventListener('submit', e => {
-      e.preventDefault();
-      document.getElementById('form-content').style.display = 'none';
-      document.getElementById('form-success').style.display  = 'block';
+    // placeholders
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+      if (t[el.dataset.i18nPh] !== undefined) el.placeholder = t[el.dataset.i18nPh];
     });
+    // html lang attr + og:locale
+    document.getElementById('html-root').lang = htmlLang[lang] || 'pl';
+    const ogL = document.getElementById('og-locale');
+    if (ogL) ogL.content = ogLocale[lang] || 'pl_PL';
+    // lang buttons
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    // persist
+    localStorage.setItem('lang', lang);
+    // update url param without reload
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', lang);
+    history.replaceState(null, '', url.toString());
+  }
 
-    // ── Reveal on scroll
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  // detect lang: URL param → localStorage → browser
+  function detectLang() {
+    const p = new URLSearchParams(window.location.search).get('lang');
+    if (p && T[p]) return p;
+    const s = localStorage.getItem('lang');
+    if (s && T[s]) return s;
+    const b = (navigator.language || 'pl').slice(0, 2);
+    return T[b] ? b : 'pl';
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+  });
+
+  applyLang(detectLang());
+
+  // ── Nav scroll
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60), { passive: true });
+
+  // ── Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('nav-links');
+  hamburger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  }));
+
+  // ── Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ── Contact form
+  document.getElementById('contact-form').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('form-content').style.display = 'none';
+    document.getElementById('form-success').style.display  = 'block';
+  });
+
+  // ── Reveal on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
